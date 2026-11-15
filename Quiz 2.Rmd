@@ -45,16 +45,16 @@ starwarsLong$inANewHope <- newHopeFunction(starwarsLong$movieTitleCorrected)
   
 6. BMI is calculated as mass in Kg/height in meters squared. You currently have mass in Kg and height in cm. Create a column that contains each character's BMI. 
 ```{r}
-starwars$heightMeters<-NA
-meterFunction <- function(height){starwars$height/100}
-heightMeters <- meterFunction(heightMeters)
-heightMeterSquaredFunction <- function(heightMeters){heightMeters^2}
-heightMSQ <- heightMeterSquaredFunction(heightMeters)
-heightMSQ
+starwars$heightMetersSquared<-NA
+meterSquaredFunction <- function(num){(num/100)^2}
+starwars$heightMetersSquared <- meterFunction(starwars$height)
+starwars$BMI<- NA
+BMIfunction<- function(arg1, arg2){arg1/arg2}
+starwars$BMI <-BMIfunction(starwars$mass, starwars$heightMetersSquared)
 ```
 
 7. create a dataframe that contains only the name, hair color, and eye color for each character. 
 ```{r}
-
+NHEdata <- cbind.data.frame(starwars$name, starwars$hair_color, starwars$eye_color)
 ```
 

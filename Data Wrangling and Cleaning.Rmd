@@ -208,6 +208,7 @@ anxietyDat <- cbind.data.frame(subjNo, anxietyScore)
 ```
 use `left_join()`
 ```{r}
+library(dplyr)
 aggressionAnxietyDat<- left_join(aggressionDat, anxietyDat, by="subjNo")
 ```
 

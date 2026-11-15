@@ -1,0 +1,73 @@
+---
+title: "Quiz 3"
+author: "Ryan Taintor"
+date: "2026-11-13"
+output: html_document
+---
+
+1. Load the spotify dataset (available in github repository).
+```{r}
+library(readr)
+spotify <- read_csv("spotifyDat Fall26.csv")
+```
+
+2. Create a bar graph of the artist column (Hint: use theme(axis.text.x = element_text(angle = 90)) to rotate the x axis).
+```{r}
+library(ggplot2)
+ggplot(spotify, aes(artist))+geom_bar()+theme(axis.text.x = element_text(angle = 90))
+```
+
+3. Add genre as a third variable in your graph.
+#ggplot(diamonds, aes(carat, fill=cut ))+geom_histogram()+scale_fill_brewer(palette= "Blues")
+```{r}
+library(tidyverse)
+ggplot(spotify, aes(artist, fill = as.factor(genre)))+geom_bar(position = position_dodge())+theme(axis.text.x = element_text(angle = 90))
+```
+
+4. Use color brewer to add color to your graph in 3. 
+```{r}
+library(RColorBrewer)
+ggplot(spotify, aes(artist, fill = as.factor(genre)))+geom_bar(position = position_dodge())+theme(axis.text.x = element_text(angle = 90))+scale_fill_brewer(palette= "Blues")
+```
+
+5. Place the legend for the graph you made in 3 on the bottom of the graph. 
+```{r}
+ggplot(spotify, aes(artist, fill = as.factor(genre)))+geom_bar(position = position_dodge())+theme(axis.text.x = element_text(angle = 90))+theme(legend.position = "bottom")
+```
+
+As you probably recognized, the graph you made is really hard to read.
+
+6. Separate the genre column into multiple columns (e.g. so each genre listed is in a unique column)
+```{r}
+spotify$genreTwo <- as.factor(spotify$genre)
+levels(spotify$genreTwo)
+class(spotify$genreTwo)
+sepGenre<- spotify |> separate(genreTwo, into = c("genre 1", "genre 2", "genre 3", "genre 4"), sep = ",")
+```
+
+7. Use these genre columns to create a dataset in long format. 
+#aggressionDatLong<- pivot_longer(aggressionDat, cols= c("baselineAggression", "postAggression"), names_to = "timePoint", values_to= "aggressionScores")
+```{r}
+sepGenreLong<- pivot_longer(sepGenre, cols = c("genre 1", "genre 2", "genre 3", "genre 4"), names_to = "Genre Number", values_to = "Genre Name", values_drop_na = TRUE)
+```
+
+8.use facet wrap to make graphs of artist by genre 
+```{r}
+ggplot(spotify, aes(artist))+geom_bar()+facet_wrap(~genre)
+```
+
+9. Create a graph that includes the variables tempo and dancability. 
+```{r}
+ggplot(spotify, aes(tempo, danceability))+geom_point()
+```
+
+10. Add popularity as a third variable. 
+```{r}
+ggplot(spotify, aes(tempo, danceability, colour = popularity))+geom_point()
+```
+
+11. Use viridis as a color in your graph from #10
+```{r}
+library(viridis)
+ggplot(spotify, aes(tempo, danceability, color= popularity))+geom_point()+scale_color_viridis (option = "inferno")
+```
