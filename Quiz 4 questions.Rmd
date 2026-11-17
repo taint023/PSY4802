@@ -1,0 +1,35 @@
+---
+title: "Quiz 4 questions"
+author: "Ryan Taintor"
+date: "2026-11-17"
+output: html_document
+---
+```{r}
+library(tidyverse)
+data("billboard")
+```
+
+1. In the Billboard dataset, separate the date entered column into three columns: one for year, one for month, and one for day.
+```{r}
+billboard |> seperate(date.entered, into=c("year", "month", "day"), sep="_")
+```
+
+2. Using any variables in the starwars dataset, create a graph that uses a color palette from viridis.
+```{r}
+library(viridis)
+ggplot(starwars, aes(height, mass, color=species))+geom_point()+scale_fill_viridis(discrete = TRUE, option = "magma")
+```
+
+
+
+Solved 1. Separate the date entered column into three columns: one for year, one for month, and one for day.
+```{r}
+class(billboard$date.entered)
+billboard |> separate(date.entered, into=c("year", "month", "day"), sep="-")
+```
+
+Solved 2. Using any variables in the starwars dataset, create a graph that uses a color palette from viridis.
+```{r}
+library(viridis)
+ggplot(starwars, aes(height, mass, color=species))+geom_point()+scale_color_viridis(discrete = TRUE, option = "magma")
+```

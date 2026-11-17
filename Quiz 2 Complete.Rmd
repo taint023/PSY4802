@@ -46,7 +46,7 @@ starwarsLong$inANewHope <- newHopeFunction(starwarsLong$movieTitleCorrected)
 6. BMI is calculated as mass in Kg/height in meters squared. You currently have mass in Kg and height in cm. Create a column that contains each character's BMI. 
 ```{r}
 meterSquaredFunction <- function(num){(num/100)^2}
-starwars$heightMetersSquared <- meterFunction(starwars$height)
+starwars$heightMetersSquared <- meterSquaredFunction(starwars$height)
 starwars$BMI<- NA
 BMIfunction<- function(arg1, arg2){arg1/arg2}
 starwars$BMI <-BMIfunction(starwars$mass, starwars$heightMetersSquared)
