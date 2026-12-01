@@ -66,7 +66,7 @@ chisq.test(warpbreaks$wool,warpbreaks$breaks)
 ```
 9. A student has a 35 question, multiple choice test. Each question has 4 choices. If they answered 17 questions correctly, did their responses differ from chance?  
 ```{r}
-t.test(.49, mu=.25, alternative="two.sided")
-
+binom.test(17, 140, p= .25)
 ```
+#this students response differed from chance
 

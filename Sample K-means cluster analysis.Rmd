@@ -1,0 +1,146 @@
+---
+title: "K-means cluster analysis"
+author: "Ryan Taintor"
+date: "2026-11-24"
+output: html_document
+---
+```{r}
+library(readr)
+library(factoextra)
+library(cluster)
+```
+#########################################
+#LOAD DATA
+#########################################
+
+#load and prep data
+df <- USArrests
+df <- na.omit(df)
+df <- scale(df)
+```{r}
+library(readr)
+lssNumeric <- read_csv("Learning+Styles+Survey_November+24,+2026_09.57 Numeric.csv")
+```
+#renaming & labeling columns to reverse code
+```{r}
+colnames(lssNumeric)[4]<-"essential1"
+colnames(lssNumeric)[5]<-"essential2"
+colnames(lssNumeric)[6]<-"essential3"
+colnames(lssNumeric)[7]<-"essential4*"
+colnames(lssNumeric)[8]<-"essential5*"
+colnames(lssNumeric)[9]<-"essential6"
+colnames(lssNumeric)[10]<-"essential7"
+colnames(lssNumeric)[11]<-"essential8"
+colnames(lssNumeric)[12]<-"essential9"
+colnames(lssNumeric)[13]<-"essential10*"
+colnames(lssNumeric)[14]<-"essential11"
+colnames(lssNumeric)[15]<-"essential12*"
+colnames(lssNumeric)[16]<-"essential13"
+colnames(lssNumeric)[17]<-"essential14"
+colnames(lssNumeric)[18]<-"essential15"
+```
+
+#reverse coding column 4
+```{r}
+library(car)
+lssNumeric$essential4RE <- recode(lssNumeric$`essential4*`, recodes="1=6; 2=5;3=4; 4=3; 5=2; 6=1")
+```
+
+#reverse coding column 5
+```{r}
+lssNumeric$essential5RE <- recode(lssNumeric$`essential5*`, recodes="1=6; 2=5;3=4; 4=3; 5=2; 6=1")
+```
+
+#reverse coding column 10
+```{r}
+lssNumeric$essential10RE <- recode(lssNumeric$`essential10*`, recodes="1=6; 2=5;3=4; 4=3; 5=2; 6=1")
+```
+
+#reverse coding column 12
+```{r}
+lssNumeric$essential12RE <- recode(lssNumeric$`essential12*`, recodes="1=6; 2=5;3=4; 4=3; 5=2; 6=1")
+```
+
+```{r}
+kMeansData<- cbind.data.frame(lssNumeric$essential1, lssNumeric$essential2, lssNumeric$essential3, lssNumeric$essential4RE, lssNumeric$essential5RE, lssNumeric$essential6, lssNumeric$essential7, lssNumeric$essential8, lssNumeric$essential9, lssNumeric$essential10RE, lssNumeric$essential11, lssNumeric$essential12RE, lssNumeric$essential13, lssNumeric$essential14, lssNumeric$essential15)
+kMeansDataNAOmit<- na.omit(kMeansData)
+```
+```{r}
+kMeansDataScaled<- scale(kMeansDataNAOmit)
+head(kMeansDataScaled)
+```
+
+
+
+#########################################
+#DETERMINE HOW MANY CLUSTERS IS OPTIMAL
+#########################################
+
+#plot number of clusters vs. total within sum of squares
+fviz_nbclust(df, kmeans, method = "wss")
+```{r}
+fviz_nbclust(kMeansDataScaled, kmeans, method = "wss")
+```
+
+#calculate gap statistic based on number of clusters
+gap_stat <- clusGap(df,
+                    FUN = kmeans,
+                    nstart = 25,
+                    K.max = 10,
+                    B = 50)
+```{r}
+gap_stat<- clusGap(kMeansDataScaled, FUN=kmeans, nstart=2, K.max = 10, B=96)
+```
+
+#plot number of clusters vs. gap statistic
+fviz_gap_stat(gap_stat)
+```{r}
+fviz_gap_stat(gap_stat)
+```
+
+##########################################
+#PERFORM K-MEANS CLUSTERING WITH OPTIMAL K
+##########################################
+
+#make this example reproducible
+set.seed(1)
+```{r}
+set.seed(1)
+```
+
+#perform k-means clustering with k = 4 clusters
+km <- kmeans(df, centers = 2, nstart = 25)
+```{r}
+km<- kmeans(kMeansDataScaled, centers = 2, nstart = 25)
+```
+
+#view results
+km
+```{r}
+km
+```
+
+#plot results of final k-means model
+fviz_cluster(km, data = kMeansDataScaled)
+```{r}
+fviz_cluster(km, data = kMeansDataScaled)
+```
+
+#find mean of each cluster
+aggregate(USArrests, by=list(cluster=km$cluster), mean)
+```{r}
+aggregate(kMeansDataScaled, by=list(cluster=km$cluster), mean)
+```
+
+#add cluster assigment to original data
+final_data <- cbind(USArrests, cluster = km$cluster)
+```{r}
+final_data <- cbind(kMeansDataScaled, cluster = km$cluster)
+```
+
+#view final data
+head(final_data)
+```{r}
+head(final_data)
+```
+

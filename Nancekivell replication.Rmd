@@ -1,0 +1,185 @@
+---
+title: "Nancekivell replication"
+author: "Ryan Taintor"
+date: "2026-11-25"
+output: html_document
+---
+
+```{r}
+lssNumeric <- read_csv("Learning+Styles+Survey_November+24,+2026_09.57 Numeric.csv")
+```
+
+```{r}
+library(readr)
+library(lsr)
+```
+
+```{r}
+colnames(lssNumeric)
+```
+#renaming & labeling columns to reverse code
+```{r}
+colnames(lssNumeric)[4]<-"essential1"
+colnames(lssNumeric)[5]<-"essential2"
+colnames(lssNumeric)[6]<-"essential3"
+colnames(lssNumeric)[7]<-"essential4*"
+colnames(lssNumeric)[8]<-"essential5*"
+colnames(lssNumeric)[9]<-"essential6"
+colnames(lssNumeric)[10]<-"essential7"
+colnames(lssNumeric)[11]<-"essential8"
+colnames(lssNumeric)[12]<-"essential9"
+colnames(lssNumeric)[13]<-"essential10*"
+colnames(lssNumeric)[14]<-"essential11"
+colnames(lssNumeric)[15]<-"essential12*"
+colnames(lssNumeric)[16]<-"essential13"
+colnames(lssNumeric)[17]<-"essential14"
+colnames(lssNumeric)[18]<-"essential15"
+```
+
+#reverse coding column 4
+```{r}
+library(car)
+lssNumeric$essential4RE <- recode(lssNumeric$`essential4*`, recodes="1=6; 2=5;3=4; 4=3; 5=2; 6=1")
+```
+
+#reverse coding column 5
+```{r}
+lssNumeric$essential5RE <- recode(lssNumeric$`essential5*`, recodes="1=6; 2=5;3=4; 4=3; 5=2; 6=1")
+```
+
+#reverse coding column 10
+```{r}
+lssNumeric$essential10RE <- recode(lssNumeric$`essential10*`, recodes="1=6; 2=5;3=4; 4=3; 5=2; 6=1")
+```
+
+#reverse coding column 12
+```{r}
+lssNumeric$essential12RE <- recode(lssNumeric$`essential12*`, recodes="1=6; 2=5;3=4; 4=3; 5=2; 6=1")
+```
+
+#column 1
+```{r}
+mean(lssNumeric$essential1, na.rm = TRUE)
+sd(lssNumeric$essential1, na.rm = TRUE)
+t.test(lssNumeric$essential1, mu= 3.5, alternative = "two.sided")
+cohensD(lssNumeric$essential1, mu=3.5)
+```
+
+#column 2
+```{r}
+mean(lssNumeric$essential2, na.rm = TRUE)
+sd(lssNumeric$essential2, na.rm = TRUE)
+t.test(lssNumeric$essential2, mu= 3.5, alternative = "two.sided")
+cohensD(lssNumeric$essential2, mu=3.5)
+```
+#column 3
+```{r}
+mean(lssNumeric$essential3, na.rm = TRUE)
+sd(lssNumeric$essential3, na.rm = TRUE)
+t.test(lssNumeric$essential3, mu= 3.5, alternative = "two.sided")
+cohensD(lssNumeric$essential3, mu=3.5)
+```
+#column 4
+```{r}
+mean(lssNumeric$essential4RE, na.rm = TRUE)
+sd(lssNumeric$essential4RE, na.rm = TRUE)
+t.test(lssNumeric$essential4RE, mu= 3.5, alternative = "two.sided")
+cohensD(lssNumeric$essential4RE, mu=3.5)
+```
+#column 5
+```{r}
+mean(lssNumeric$essential5RE, na.rm = TRUE)
+sd(lssNumeric$essential5RE, na.rm = TRUE)
+t.test(lssNumeric$essential5RE, mu= 3.5, alternative = "two.sided")
+cohensD(lssNumeric$essential5RE, mu=3.5)
+```
+#column 6
+```{r}
+mean(lssNumeric$essential6, na.rm = TRUE)
+sd(lssNumeric$essential6, na.rm = TRUE)
+t.test(lssNumeric$essential6, mu= 3.5, alternative = "two.sided")
+cohensD(lssNumeric$essential6, mu=3.5)
+```
+#column 7
+```{r}
+mean(lssNumeric$essential7, na.rm = TRUE)
+sd(lssNumeric$essential7, na.rm = TRUE)
+t.test(lssNumeric$essential7, mu= 3.5, alternative = "two.sided")
+cohensD(lssNumeric$essential7, mu=3.5)
+```
+#column 8
+```{r}
+mean(lssNumeric$essential8, na.rm = TRUE)
+sd(lssNumeric$essential8, na.rm = TRUE)
+t.test(lssNumeric$essential8, mu= 3.5, alternative = "two.sided")
+cohensD(lssNumeric$essential8, mu=3.5)
+```
+#column 9
+```{r}
+mean(lssNumeric$essential9, na.rm = TRUE)
+sd(lssNumeric$essential9, na.rm = TRUE)
+t.test(lssNumeric$essential9, mu= 3.5, alternative = "two.sided")
+cohensD(lssNumeric$essential9, mu=3.5)
+```
+#column 10
+```{r}
+mean(lssNumeric$essential10RE, na.rm = TRUE)
+sd(lssNumeric$essential10RE, na.rm = TRUE)
+t.test(lssNumeric$essential10RE, mu= 3.5, alternative = "two.sided")
+cohensD(lssNumeric$essential10RE, mu=3.5)
+```
+#column 11
+```{r}
+mean(lssNumeric$essential11, na.rm = TRUE)
+sd(lssNumeric$essential11, na.rm = TRUE)
+t.test(lssNumeric$essential11, mu= 3.5, alternative = "two.sided")
+cohensD(lssNumeric$essential11, mu=3.5)
+```
+#column 12
+```{r}
+mean(lssNumeric$essential12RE, na.rm = TRUE)
+sd(lssNumeric$essential12RE, na.rm = TRUE)
+t.test(lssNumeric$essential12RE, mu= 3.5, alternative = "two.sided")
+cohensD(lssNumeric$essential12RE, mu=3.5)
+```
+#column 13
+```{r}
+mean(lssNumeric$essential13, na.rm = TRUE)
+sd(lssNumeric$essential13, na.rm = TRUE)
+t.test(lssNumeric$essential13, mu= 3.5, alternative = "two.sided")
+cohensD(lssNumeric$essential13, mu=3.5)
+```
+#column 14
+```{r}
+mean(lssNumeric$essential14, na.rm = TRUE)
+sd(lssNumeric$essential14, na.rm = TRUE)
+t.test(lssNumeric$essential14, mu= 3.5, alternative = "two.sided")
+cohensD(lssNumeric$essential14, mu=3.5)
+```
+#column 15 
+```{r}
+mean(lssNumeric$essential15, na.rm = TRUE)
+sd(lssNumeric$essential15, na.rm = TRUE)
+t.test(lssNumeric$essential15, mu= 3.5, alternative = "two.sided")
+cohensD(lssNumeric$essential15, mu=3.5)
+```
+#column 1 proportion agree
+```{r}
+lssNumeric$essential1PA<- NA
+lssNumeric$essential1PA<-  ifelse(lssNumeric$essential1>=4, lssNumeric$essential1, "0")
+sum(lssNumeric$essential1, na.rm = TRUE)
+```
+
+```{}
+lssNumeric$essential1PA <-NA
+#trying to make a column of numbers to add together
+for(i in 1:nrow(lssNumeric)){
+  if(lssNumeric$essential1[i]==4|lssNumeric$essential1[i]==5|lssNumeric$essential1[i]==6){
+  lssNumeric$essential1PA[i]<- lssNumeric$essential1}
+  else{lssNumeric$essential1PA[i]<-0}
+}
+```
+essential1PA<- ifelse(lssNumeric$essential1>=4, lssNumeric$essential1[i], "0")
+#could also make a true/false column and make a function based on that?
+```
+

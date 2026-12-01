@@ -1,6 +1,6 @@
 ---
 title: "ggplot notes part 1"
-author: "Amanda Mae Woodward"
+author: "Ryan Taintor"
 date: "2026-10-22"
 output: html_document
 ---

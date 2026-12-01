@@ -1,0 +1,2515 @@
+---
+title: "PSY4802MasterNotes"
+author: "Ryan Taintor"
+date: "2026-11-27"
+output: html_document
+---
+---
+title: "Foundations in R pt 1"
+author: "Ryan Taintor"
+date: "2026-09-17"
+output: html_document
+---
+# hi!
+this is a markdown file
+
+```{r}
+c(1,2,3,4,5)
+```
+
+# Learning Outcomes:
+
+After Today's Lecture, you should be able to do the following:
+
+- Evaluate mathematical expressions and logical statements in R
+- Describe how to use common R functions
+- Explain the differences between variables, vectors, and dataframes
+- Explain how to obtain a subset of your data
+- Describe your data effectively
+
+# Panels of R Studio
+
+## top left: R Markdown
+
+-   where we put stuff we want to save
+
+## top right global environment:
+
+-   has everything (overview)
+-   contains variables, datasets, vectors, functions
+
+## bottom left: console
+
+-   where code runs (see output here depending on settings) - errors
+-   scratch paper (doesnt save)
+-   `install.packages()` & `View()`
+
+## bottom right:everything else
+
+**Disclaimer:** I am not a computer programmer. I occasionally use programming words and may use them incorrectly (feel free to correct me!). I prefer to use words like "thing" and "stuff." If it gets
+confusing, just let me know.
+
+### code chunks
+
+text goes outside
+
+```{r}
+# code -> insert chunk
+# Mac: command + option + i 
+# windows pc: control + alt+i
+# manual
+"put words in quotes"
+```
+
+## Learning Outcome 1: Mathematical Expressions and Logical Statements
+
+### Math
+
+R can be treated like a big fancy calculator (think scientific
+calculators you may have used previously), but can do much more.
+
+#### Addition
+
+```{r}
+2+2+3
+```
+
+#### Subtraction
+
+```{r}
+10-5-6
+30-9
+```
+
+#### Multiplication
+
+```{r}
+7*8
+```
+
+#### Division
+
+```{r}
+876/234
+#remainder 
+9%%2
+```
+
+#### Square Root
+
+```{r}
+sqrt((((((((((((((100)))))))))))))) #pretty colors
+sqrt(100)
+```
+
+#### Exponent
+
+```{r}
+7^12
+5^2
+```
+
+**Important:** In terms of calculations, R follows PEMDAS (algebra
+throwback). Parentheses are going to be **Really** important.
+
+#### More complicated Math:
+
+```{r}
+3+212*(3/2)^3*32/31
+3+212*(3/2^3*32/31)
+
+21+15*(2837901)/(62-12*67)
+```
+
+### Logical Statements
+
+We're going to go through logical statements because they can be helpful when wrangling/cleaning data.
+
+First, what's a logical statement? It evaluates whether an expression is
+TRUE or FALSE
+
+Consider the following sentence:
+
+"Michael Scott on *the Office* is a good manager"
+
+If this sentence was a fact, R would output the word "TRUE." If it was
+not true, R would output the word "FALSE."
+
+To assess whether logical statements in R are true, we use two equal
+signs `==`. The above example would look something like this:
+
+```{r}
+"Michael Scott" == "good manager"
+```
+
+Running this code tells us the statement is false. (**Note**: this is
+because the phrase on the left is not the same as the one on the
+right. As far as I know, R hasn't watched *the Office*).
+
+However, R can compute mathematical expressions. This means we can look
+at something like this:
+
+```{r}
+3 == 4
+
+14-9 == 3*2
+```
+
+You can also evaluate if statements are **NOT** True. We can do this by
+using the symbol `!=` For instance, I could evaluate Michael Scott as a
+manager by writing:
+
+```{r}
+"Michael Scott" != "good manager"
+3 != 9
+```
+
+Note: In other words, == is similar to "is" and != is similar to "is
+not"
+
+A similar process can be used to determine if something is greater than,
+less than, greater than or equal to, and less than or equal to.
+**Aside:** I use these a lot to clean developmental data
+
+Examples:
+
+```{r}
+ 4 > 3
+5< 6
+
+13*2 <= 38
+
+3 >=2
+
+```
+
+We can also make logical statements more complex by creating **and** and
+**or** statements.(And- both things need to be true Or- only one has to
+be true)
+
+And statements use `&` OR `&&` (if you have more things to evaluate)
+
+```{r}
+3>2 & 4 <3
+3>2 & 4 <5 
+3>2 && 4<5 && 5>6
+```
+```{r}
+3>2 & 4<5 & 5>6
+```
+
+Or statements use `|` OR `||` (if you have more things to evaluate)
+
+```{r}
+9 >5| 3*2<1 
+```
+
+##### Learning Outcome 1 Practice:
+
+1.  Find the square root of 89
+```{r}
+sqrt(89)
+```
+
+2.  Determine if 3 raised to the 5 power is greater than the square root
+    of ten thousand
+```{r}
+3^5>sqrt(10000)
+```
+
+3.  Determine if 5 times 7 is less than or equal to 30 or if 4*8 is
+    equal to 32
+```{r}
+5*7<=30 | 4*8==32
+```
+
+### Learning Outcome 2: Describe how to use common R functions
+
+A note on R functions: R has built in functions that help us create,
+manipulate, and transform our data. Generally, we use functions by
+writing the function name followed by parentheses. We'll talk about more
+of them throughout this lesson, and during the semester. Here are some
+that are just generally helpful.
+
+If you want to learn more about a function, you can type `?` function
+name in the console.
+
+The first one we'll talk about is `:`. Typically, it would be used by
+writing small#:larger#, and would give you all of the numbers in
+between.
+
+```{r}
+1:10000
+10000:1
+```
+
+`rep()` allows you to repeat something a set number of times. Looking at
+the help file, we can see the arguments contained in the function. To
+use it, we write `rep(thingToBeRepeated, #ofTimes)`.
+
+```{r}
+rep("coffee", 13)
+rep(12, 2)
+```
+**Note:** For functions, you can either write arguments in the order
+listed in the help file (not labelled), or make sure you include the
+argument label.
+```{r}
+rep(times= 3, x= "coffee")
+```
+
+`seq()` gives you a sequence of numbers. typically, we use it by writing
+`seq(lowest#, highest#, by=#)`.
+
+```{r}
+seq(1,10, 1)
+seq(5,1000, 5)
+seq(from=10000, to =5, by= -5)
+```
+
+#### Learning Outcome 2 Practice:
+
+1.  Print every 5th number between 1 and 100.
+```{r}
+seq(from=1, to=100, by=5)
+seq(1,100, 5)
+```
+
+2.  Use code to write I love statistics 4 times.
+```{r}
+rep(times=4, x="i love statistics")
+rep("i love statistics", 4)
+```
+#functions are things outside of parenthesis
+#arguments are things inside of parenthesis
+
+3.  Repeat the numbers 1-10 twice
+```{r}
+rep(seq(1,10,1),2)
+rep(1:10, 2)
+```
+
+4.  Print every 3rd number from 1-20 3 times.
+```{r}
+rep(seq(from=1, to=20, by=3),3)
+rep(seq(1,20,3),3)
+```
+
+###Learning Outcome 3: Explain the differences between variables, vectors, and dataframes
+
+What's the problem with using R as a big, fancy calculator? We haven't
+stored anything so we could use it later. Different things that we will
+need later have different names, but we store them in the same way
+
+nameItsBeingSavedAs <- thingBeingSaved "works all the time"
+variableName = thing  "works some of the time"
+
+
+nameThing = thingSaved #DO NOT DO THIS
+
+**Note:** the "assignment operator" (less than sign followed by the
+hyphen; I was taught to call it a carrot) should be used over an equal
+sign. There are a lot of reasons for this, but the main one is that R is
+finicky and different updates and packages read "=" differently, so <-
+is safest.
+
+Naming conventions: I was taught to use all lower case for the first
+word, and capital letters for each word after. That's what I'll use in
+class. However, you can use whatever convention you want. But a couple
+of things to keep in mind:
+
+-   R objects (things) can't have spaces in the name
+Amanda Woodward
+'Amanda Woodward'
+-   R is case sensitive (statistics, Statistics, StAtIsTiCs are all read
+    as three different things)
+-   Don't give your stored stuff names that are the same as R functions
+    (e.g. no naming dataframes "data" or saving something as "mean")
+-   Make sure your names mean something (slgahwgh may help you get our
+    your frustration out- but you won't remember what it means later and
+    neither will your collaborators)
+
+**Variables**
+
+Variables store one thing in R (it can be a number, a word, or whatever
+you want)
+
+```{r}
+cookie <- "chocolate chip"
+eatCookies <- 8
+```
+
+*Aside: `c()` means combine. you can put stuff in parentheses and use a
+comma to separate it and have it print together
+
+**Vectors**
+
+Vectors are objects that store one dimensional information
+
+To save more than one thing in an R variable, you would use the combine
+function- `c()`.
+
+```{r}
+"numeric"
+earlyToClass <- c(1, 60, -5, 5, 15, 10, 1)
+earlyToClass
+"character"
+breakfast<- c("waffles", "yogurt", "nothing","cereal","apple cider donut")
+```
+
+If you want to call one of the things you saved in a vector, you can
+write `vectorName[position of thing]`
+
+```{r}
+breakfast[3]
+```
+
+**Dataframes** Data frames are made from multiple vectors. There are
+preloaded datasets in R we can use to practice, such as mtcars:
+
+```{r}
+data(mtcars)
+mtcars
+```
+
+### Practice:
+
+1)Make a vector with 6 animals
+```{r}
+animals <- c("zebra", "stingray", "goat", "fox", "tiger", "rat", "turkey", "snail")
+```
+
+2)Make a vector of the number of cookies you think each animal could eat
+```{r}
+cookies <- c(6, 1, 3, 5, 100, 1, 0, 0)
+```
+```{r}
+animals
+cookies
+```
+
+We can also combine vectors into a dataframe using R functions
+(`cbind.data.frame()` or `rbind.data.frame()`). We'll use the vectors we
+made above as an example.
+
+```{r}
+cookieDat <- cbind.data.frame(animals, cookies)
+cookieDat
+cookieDat$animals
+```
+
+```{r}
+cookieRow <- rbind.data.frame(animals, cookies)
+cookieRow
+```
+
+Just like you can pick one thing in a vector, you can select one column
+or one row in a dataframe. You can use brackets like we did with
+vectors, but you need to specify whether it's a row or a column. If it's
+a column, you can write `dataframe[,column#]` and you can use
+`dataframe[row#,]`.
+
+```{r}
+cookieDat$animals #hard coding = same column every time
+cookieDat[,1] #soft coding = column grabbed can be different
+```
+
+You can also get columns by using a `$`.
+
+```{r}
+cookieDat[1,]
+cookieDat[1,1]
+cookieDat$animals[1]
+```
+
+#### Learning Outcome 3 Practice:
+
+1.  Create a variable that contains your favorite ice cream flavor
+```{r}
+iceCream <- "vanilla"
+```
+
+
+2.  Create two vectors: 1 vector should contain the names of four TV
+    shows and the 2nd vector should contain your ratings for those shows
+```{r}
+tvShows <- c("theSimpsons","SNL","60minutes","theLateShow")
+ratings <- c(7,7,8,6)
+```
+    
+
+3.  Make these vectors into a data frame.
+```{r}
+showData <- cbind.data.frame(tvShows, ratings)
+showData
+```
+
+
+4.  Print the information in the 2nd row.
+```{r}
+showData[2,]
+```
+
+
+5.  Print the information in the 2nd column.
+```{r}
+showData[,2]
+showData$ratings
+```
+
+
+Bonus: Print the information in the 3rd row, 1st column.
+```{r}
+showData[3,1]
+```
+
+
+###Learning Outcome 4: Explain how to obtain a subset of your data
+
+Sometimes, you don't need a full dataframe, you just want to use a piece
+of it. To do this, we can use subsetting or indexing to save just that
+piece.
+
+**Indexing** We'll started with indexing because it is similar to what
+we did above. You can write dataframeName[logical statement] to get a
+portion of the data.
+
+For instance, we could use indexing to get only cars in the mtcars
+dataset with 4 gears.
+
+```{r}
+
+```
+
+In this case, you'll notice that I put a comma after the logical
+statement. This is because we want all of the **rows** where the car has
+4 gears.
+
+**Subsetting** We can also use the subsetting function to create a new
+dataframe. We can look at the subset function by typing ?subset in the
+console. We use this function by `subset(dataframe, logical statement)`
+
+If we wanted to get the same subset of data as above, we could do the
+following:`subset(dataframe, condition)`
+
+```{r}
+mtcars[mtcars$cyl==6,]
+subset(mtcars, mtcars$cyl==6)
+mtcars %>% filter (cyl==6)
+```
+
+## Practice:
+1. create a subset of data from mtcars that contains all cars with less than 25 mpg. 
+```{r}
+subset(mtcars, mtcars$mpg<25)
+mtcars %>% filter (mpg<25)
+mtcars[mtcars$mpg<25,]
+```
+
+2. create a subset of data with all cars that have an automatic transmission
+```{r}
+mtcars %>% filter (am==0)
+
+```
+
+3. create a subset of data with all cars that have at least  100 horsepower and 4 gears. 
+```{r}
+mtcars %>% filter(hp>=100 & gear >=4)
+```
+
+
+**A Note on Pipes** If not, we're going to talk about
+another way to get a subset of data from our dataframe.
+
+Above, we used indexing and subsetting to make new dataframes that
+contain only the information we need. You can also use something called
+pipes to create a subset (For those who use tidyverse). A pipe, or `%>%`
+is another way to program in R. It takes whatever is on the left and
+"feeds" it to the function on the right. So the data goes through a
+pipeline to get you the desired outcome.
+
+First, we need to load a package. Package libraries have lots of
+functions made by really smart people to make our lives easier. To load
+a package, you need to first use the following code in the console:
+`install.packages("packageName")`
+
+After that, we need to use the library command to load the package
+
+We can use filter and select to subset data with pipes.
+
+We can use `filter()` to pick a subset of rows:
+
+```{r}
+fourthGear <-mtcars %>%  filter (gear ==4)
+fourthGear
+```
+
+We can use `select()` to pick a subset of columns:
+
+```{r}
+fourthGear %>% select(mpg, hp, am)
+```
+```{r}
+fourthGear2 <- mtcars %>% filter(gear==4) %>% select(mpg)
+fourthGear2
+```
+
+
+#### Learning Outcome 4 Practice:
+
+1.  Load the ChickWeight dataset.
+```{r}
+data(ChickWeight)
+ChickWeight
+```
+
+2.  Create a subset of data that contains information for Chick 8
+```{r}
+chickEight <- subset(ChickWeight, ChickWeight$Chick ==8)
+chickEight
+```
+
+
+3.  Create a subset of data for Diet 2 only.
+```{r}
+dietTwo<- ChickWeight %>% filter(Diet==2)
+dietTwo
+```
+
+4.  Create a subset of data for all chicks weighing less than 100 gm.
+```{r}
+subset(ChickWeight, ChickWeight$weight<100)
+```
+
+### Learning Outcome 5: Describe your data effectively
+
+We need to make sure that we can understand what our data look like
+before doing anything more complicated.
+
+**Looking at the top/bottom of your dataset** First we can view what our
+data look like using `head()` and `tail()` to see the beginning and end
+of our data. they both use a similar format
+`head(dataframe, # of rows )` We'll use the diamonds dataframe (need to
+install ggplot if you haven't already!)
+
+```{r}
+head(ChickWeight)
+head(ChickWeight, 1)
+tail(ChickWeight)
+tail(ChickWeight, 1)
+```
+
+hypothetically, we have a dataset with 1000 rows. can we just get rows 50-100? 
+yes! 
+dataset[50:100,]
+```{r}
+ChickWeight[50:100,]
+```
+
+This lets us see just part of our data to make sure it loaded
+appropriately/is what we expect.
+
+**Summary** We can also describe our data using a function called
+`summary()`.
+
+```{r}
+summary(ChickWeight)
+```
+
+What do you notice about the summaries?
+
+**Aside:** There are different classes(types) of data. They get
+summarized differently, and the class of data influences what functions
+you can run.
+
+There are **many** functions to summarize data, and we'll use more as
+the semester goes on.
+
+**Descriptive Statistics** We can also get descriptive statistics for
+specific columns
+
+If we need the # of observations, we can use `length()` or `nrow()` to
+get this information.
+
+```{r}
+length(ChickWeight$diet)#only use on vectors
+nrow(ChickWeight)
+length(ChickWeight)
+```
+
+We can also take the average by using the function `mean()`.
+
+```{r}
+mean(ChickWeight$weight)
+```
+
+We can get the standard deviation using `sd()`.
+
+```{r}
+sd(ChickWeight$weight)
+```
+
+`var()`gives us the variance
+
+```{r}
+var(ChickWeight$weight)
+```
+
+`range()` gives us the range
+
+```{r}
+range(ChickWeight$weight)
+rangeChick <- range(ChickWeight$weight)
+rangeChick
+rangeChick[2] - rangeChick [1]
+```
+
+###Learning Outcome 5 Practice
+
+1.  Summarize the ChickWeight dataset
+```{r}
+summary(ChickWeight)
+```
+
+2.  Find the mean of the weight column
+```{r}
+mean(ChickWeight$weight)
+```
+
+3.  Summarize the data for just the 1st chick
+```{r}
+summary(ChickWeight[ChickWeight$Chick==1,])
+chickOne <- subset (ChickWeight, Chick==1)
+summary(chickOne)
+chickOneSum <- summary(ChickWeight %>% filter(Chick==1))
+```
+
+4.  What is the variance of the 1st chick's weight?
+```{r}
+var(chickOne$weight)
+```
+
+
+5.  What is the range in weight for each chick posted in the dataset?
+```{r}
+
+```
+
+---
+title: "Foundations in R pt 2"
+author: "Ryan Taintor"
+date: "2026-09-22"
+output: html_document
+---
+
+# Learning Outcomes: 
+
+After Today's Lecture, you should be able to do the following: 
+
+- Describe how to use helpful dataframe functions
+- Explain different classes of variables and how to change the class
+- Create your own function 
+- Create your own for loop
+- Create your own if statements and ifelse statements
+
+## Learning Outcome #1: Describing how to use helpful dataframe functions
+
+We'll keep talking about dataframes throughout the semester, but there are some helpful functions we didn't cover last time. 
+
+### Viewing dataframe column names
+
+Last time, we talked about how you can compute descriptive statistics on specific variables by using `dataframe$name`. what do you do if you don't remember the name of a variable? 
+
+```{r}
+install.packages("palmerpenguins")
+library(palmerpenguins)
+penguins
+```
+You could print the dataframe repeatedly, but it's tedious. Here are some functions you can use to find the column names:
+```{r}
+penguins
+```
+
+We'll use penguins to learn about: `colnames()`, `names()`, and 0 row
+```{r}
+colnames(penguins)
+#rownames gives row names 
+names(penguins)
+```
+
+### editing column names 
+`colnames()` returns all of the column names in a vector. So we can get column names using indexing as well. 
+```{r}
+colnames(penguins)
+colnames(penguins)[1]<- "Species of penguin"
+colnames(penguins)
+colnames(penguins)[1]<- "species"
+```
+
+It **also** means that you can change names if necessary (when we talk about dataframe manipulation next week, this can become important.)
+`colnames(data)[position]`
+```{r}
+colnames(penguins)[1]<- "species"
+```
+
+More often than not, we're using datasets that we either created or received from collaborators. That means that you may be dealing with problems **past you** graciously left you, different naming conventions, or even needing to manipulate variables that combine information. We'll talk about how to fix some of the more involved ones next week. For now, ones that may be helpful are making sure your column names are all lower case or all upper case. You can do this with the `toupper()` and `tolower()` functions:
+
+```{r}
+colnames(penguins)<- toupper(colnames(penguins))
+colnames(penguins)
+
+colnames(penguins)<- tolower(colnames(penguins))
+colnames(penguins)
+```
+
+### Adding Column Names
+If you need to add a column to the dataset, you need to use the assignment arrow (carrot) and the $. 
+dataframe$newColumn<- whatever you're assigning
+
+For instance, if you want to add a blank column:
+```{r}
+penguins$AmandasFavorite<-NA 
+```
+Then you can fill it with whatever information you want. 
+```{r}
+penguins$species
+penguins$AmandasFavorite[penguins$species=="Adelie"]<-"Yes"
+penguins$AmandasFavorite[penguins$species!="Adelie"]<-"No"
+
+```
+or you can fill the new column in based on other data in the dataframe
+```{r}
+#chinstrap penguin jump
+
+```
+can do math to fill in the columns
+```{r}
+penguins$BigPenguin<- NA
+#how to make this column indicate penguins that are bigger than average
+penguins$BigPenguin[penguins$body_mass_g>mean(penguins$body_mass_g, na.rm=TRUE)]<- "Big Penguin"
+penguins$BigPenguin[penguins$body_mass_g<=mean(penguins$body_mass_g, na.rm=TRUE)]<- "not so Big Penguin"
+```
+
+#### Learning Outcome 1 Practice: 
+
+1. Change all of the column names in mtcars to capital letters
+```{r}
+colnames(mtcars)<- toupper(colnames(mtcars))
+colnames(mtcars)
+```
+2. Change the name of the 9th column to reflect the values in the am column description
+```{r}
+colnames(mtcars)[9]<- "TRANSMISSION"
+```
+
+3. Change the 4th column name to all lowercase letters 
+```{r}
+colnames(mtcars)[4]<-"hp" 
+colnames(mtcars)<- tolower(colnames(mtcars))
+```
+
+## Learning Outcome 2: Explain different classes of variables and how to change the class
+
+We talked about this a little bit last week, but there are different classes (types) of objects in R. As we move forward, the specific class of an object will be important. 
+
+### Different classes in R:
+
+- *character:* strings, words; typically labels 
+- *factors:* can be words or numbers; categories (gender, race, age groups)
+- *ordered factor:* ordinal level data
+- *integers:* whole numbers
+- *numeric:* continuous numbers 
+- *dates:* dates
+- *empty values:* NA
+-*logical* results of a logical statement
+
+You can check the class of your data using `class()`
+```{r}
+class(penguins$body_mass_g)
+```
+
+If you want to change the class of your variable, you can assign `as.Preferredclass(dataframe$column)` to the column name
+
+```{r}
+"is.classname"
+is.integer(penguins$body_mass_g)
+is.factor(penguins$body_mass_g)
+"as.classname"
+as.factor(penguins$body_mass_g)
+as.character(penguins$body_mass_g)
+#make a new column 
+penguins$species <- as.factor(penguins$species)
+class(penguins$species)
+# going from factor to numeric can cause issues and there's a specific way to do it
+```
+**DOUBLE CHECK YOUR DATA**
+```{r}
+penguins$bodyMass2 <- as.factor(penguins$body_mass_g)
+penguins$bodyMass2 <- as.numeric(penguins$bodyMass2)
+
+library(tidyverse)
+penguins %>% select(body_mass_g, bodyMass2)
+
+penguins$bodyMass3 <- as.factor(penguins$body_mass_g)
+penguins$bodyMass3 <- as.numeric(levels(penguins$bodyMass3)[penguins$bodyMass3])
+
+penguins %>% select(body_mass_g, bodyMass3)
+```
+
+### Learning Outcome 2 Practice:
+1. Check the class of the horsepower column (hp) 
+```{r}
+class(mtcars$hp)
+```
+
+2. Change the class of horsepower to a factor
+```{r}
+mtcars$hp2<- as.factor(mtcars$hp)
+summary(mtcars$hp2)
+```
+
+3. Look at summaries of horsepower as a factor and as a number. What do you notice? 
+```{r}
+summary(mtcars$hp2)
+```
+
+
+## Learning Outcome 3: Create your own function
+
+There are lots of functions in R that are helpful, but some times you need to make your own. I do this a lot when cleaning data.
+Making a function takes the following structure: 
+
+nameOfYourFunction<- function(types of arguments){
+stuff you want function to do
+}
+
+### Making Functions with one argument
+
+You can make a simple function that adds two to a set of numbers
+Before we make the function, we'll make a vector of numbers (1-10) as our input
+
+```{r}
+number<-1:10
+```
+
+then, we'll name our function addTwo and give it one argument or input
+
+```{r}
+addTwo<- function(num){num+2}
+```
+if we run this correctly, it should show up in the environment (top right). 
+
+Then, we can use our function to add two to our vector:
+
+```{r}
+addTwo(3)
+addTwo(number)
+```
+
+One thing to note- anything you make in a function **stays in the function.** If you want to save it to a dataframe, you treat your new function just like any other R function (i.e. you need to assign the output to a column or variable)
+
+```{r}
+"dataframe$column <- function"
+numDat<- data.frame(number)
+addTwo(numDat$number)
+numDat$plusTwo<- addTwo(numDat$number)
+```
+
+## Practice:
+function to multiply by 7
+```{r}
+multiplyBySeven <- function(num){num*7}
+```
+test it out
+```{r}
+multiplyBySeven(2)
+```
+
+Functions w/ characters
+**my favorite is**
+`paste()`
+```{r}
+favoriteFood<- function(food){paste("my favorite food is", food)}
+```
+test
+```{r}
+favoriteFood("dumplings")
+```
+
+### Multiple argument functions
+
+We can make functions with more than one argument. For instance we could multiply all of the numbers in our original vector by a second vector 10-1
+
+```{r}
+multiplyBy<- function(arg1, arg2){arg1*arg2}
+```
+
+```{r}
+numDat$reverseNum<- 10:1
+numDat$product <- multiplyBy(numDat$number, numDat$reverseNum)
+```
+
+### Learning Outcome 3 Practice
+
+1. Make a function that divides numbers by 100. 
+```{r}
+divideByHundred<- function(num){num/100}
+```
+
+2. Test your function on the mtcars mpg column.
+```{r}
+divideByHundred(mtcars$mpg)
+```
+
+3. Make a function that finds the mean of a column and divides it by the standard deviation of another column.
+```{r}
+meanSD<- function(arg1, arg2){mean(arg1)/sd(arg2)}
+```
+
+4. Test it on the mpg column and hp column. 
+```{r}
+meanSD(mtcars$mpg, mtcars$hp)
+```
+
+## Learning Outcome 4: Create your own for loop
+
+For loops can also be helpful when programming in R (some people love 'em, some hate them). Before we jump into a example coding, let's talk about what a for loop does. 
+
+Let's say we wanted to create a column in the chickweight dataset that indicated whether chick's were at the beginning of the experiment (in terms of days) or end. 
+
+We'd have to make a new column
+```{r}
+data("ChickWeight")
+ChickWeight
+```
+and then fill in that new column by indexing the days column, which has 12 different days. 
+```{r}
+ChickWeight$ChickWeightRange<- NA 
+ChickWeight$ChickWeightRange[ChickWeight$Chick==1]<-range(ChickWeight$weight[ChickWeight$Chick==1])[2]-range(ChickWeight$weight[ChickWeight$Chick==1])[1]
+
+```
+
+We could use a **for loop** though to go through each row of the data set and fill out the new column (beginning or end) based on the days in the Time column.
+
+to make a for loop: 
+for(individual in 1:end of bigger group){thing you want to happen}
+
+individual and bigger group are kind of vague- the idea is that the first part (individual) is a place holder for each of the things you want the for loop to cover. In our case, it stands for each row of the chick weight dataset. The bigger thing is the whole group you want the for loop to cover. In our case, it's **every** row in the Chick Weight dataset. 
+
+to make our for loop closer to code:
+
+for(i in 1:nrow(ChickWeight)){
+think we want to do
+}
+
+```{r}
+class(ChickWeight$Chick)
+levels(ChickWeight$Chick)
+
+for(i in 1:length(levels(ChickWeight$Chick))){ChickWeight$ChickWeightRange[ChickWeight$Chick [i]]<- range(ChickWeight$weight[ChickWeight$Chick[i]])[2]-range(ChickWeight$weight[ChickWeight$Chick][i])[1]
+
+
+for(i in levels(ChickWeight$Chick)){ChickWeight$ChickWeightRange[ChickWeight$Chick==i]<- range(ChickWeight$weight[ChickWeight$Chick==i])[2]-range(ChickWeight$weight[ChickWeight$Chick==i])[1]}
+}
+```
+```{r}
+for(i in 1:nrow(numDat)){print(i+3)}
+
+numDat$plusThree <- NA
+for(i in 1:nrow(numDat)){numDat$plusThree[i]<- numDat$number[i] +3}
+```
+
+### Practice for Learning Outcome 4: 
+
+1. Create a for loop that will multiply each number in a vector by 4. Test it with a vector containing the numbers 10:100. 
+```{r}
+newNum<- 10:100
+newNumDat<- data.frame(newNum)
+newNumDat$multiplyFour<-NA
+
+for(i in 1:nrow(newNumDat)){newNumDat$mulitplyFour[i]<- newNumDat$newNum[i]*4}
+```
+
+```{r}
+vect<- 10:100
+for(i in 1:length(vect)){print(vect[i]*4)}
+```
+
+2. Create a new column in the mtcars data set that indicated whether a car has good mileage (over 25 mpg) or bad mileage (25 mpg or fewer).  
+```{r}
+data("mtcars")
+mtcars$goodMileage<- NA
+
+for(i in 1:nrow(mtcars)){
+  mtcars$goodMileage[i]<- mtcars$mpg[i]>25
+}
+```
+
+## Learning Outcome 5: Create your own if statements and ifelse statments
+
+### if statements
+
+if statements only carry out an action if a given condition is met.
+It looks like this: 
+
+if(condition){
+what you want to happen
+}
+
+Let's try one: in this case, we'll make an if statement to mileage
+```{r}
+mtcars$goodMileageTwo<- NA
+
+for(i in 1:length(mtcars$mpg)){
+  if(mtcars$mpg[i]>25){mtcars$goodMileageTwo[i]<- "good"}
+  else(mtcars$goodMileageTwo[i]<- "bad")
+}
+```
+### else statement
+```{r}
+#see above
+```
+
+### ifelse statements
+R lets you combine if/else statements into a single function, ifelse(). 
+
+`ifelse(condition, if TRUE, if FALSE)`
+
+We can use this to accomplish the same thing we did above:
+```{r}
+mtcars$goodMileageThree<- NA
+mtcars$goodMileageThree<- ifelse(mtcars$mpg>25, "good", "bad")
+```
+
+### Learning Outcome 5 Practice: 
+
+1. Make an if statement to determine if the weight of a chick on a given day is greater than 100 grams.  (i.e. is the weight in each row greater than 100 )
+```{r}
+data("ChickWeight")
+ChickWeight$bigChick<- NA
+
+for(i in 1:nrow(ChickWeight)){
+  if(ChickWeight$weight[i]>100){
+  ChickWeight$bigChick[i]<- "heavy"}
+  else{ChickWeight$bigChick[i]<- "light"}
+}
+```
+
+2. create a new column in the mtcars data set to indicate whether a car has a manual or automatic transmission. 
+```{r}
+
+```
+
+---
+title: "Data Wrangling and Cleaning"
+author: "Ryan Taintor"
+date: "2026-10-06"
+output: html_document
+---
+#Learning Outcomes: 
+By the end of this class, students should be able to:
+- Transform wide data to long
+- Transform data from long to wide
+- Join data sets in R
+- Use functions to clean data
+- Use pipes to clean data
+
+We've **already** started manipulating datasets in R. We've talked about how to add columns, how to fill those columns with indexing or for loops, and how to subset data. Today, we'll go through a few other ways to manipulate datasets. But first, we need to go through adding data to R. After all, you aren't going to be using built in data to write your papers.
+
+Uploading data is one of the few things I use a "point and click" method for. Partially, because the point and click method allows you to check if your data are uploading the way you want them to. Today, we'll be using a .csv file, but you can upload other sorts of files. 
+
+You'll want to press the "import dataset" button above your global environment. In this case, you can use the "from text  (base)" option. This should open a window with your files. Select the appropriate file and it should load a preview. It has options where you can make sure your columns have names, missing values are accounted for, and a few other options. 
+
+Once you press okay, you'll see your dataset pop up in the console below. You should move it to your .Rmd file and name it however you'd like. I have a tendency to use "dat", though it's not the most informative. Feel free to use your own name, but remember that whatever you call it here is how you'll refer to it for the rest of the lesson. 
+
+```{r}
+library(readr)
+aggressionDat <- read_csv("PSY4802-AggressionSampleData.csv") #more reproducible
+
+read.csv("~/Test/PSY4802-AggressionSampleData.csv") #less reproducible bc it has the specific file path on my computer. 
+```
+getting/setting wd
+```{r}
+getwd()
+setwd("C:/Users/ryant/OneDrive/Documents/Test")
+```
+
+### Learning Outcome #1: Transform wide data to long
+There are many **many** ways to transform data from wide to long and vice versa. Sometimes, the version you pick is based on what other data you have. 
+
+We also need to determine what type of data we have. To make sure we're all on the same page, a quick review: 
+**Long data:** have multiple rows per participants. Each row represents a unique measurement. (in our example, each participant would have two rows: the baseline measure and the measure after the game). 
+**Wide data:** There is only one row per participant. Each column represents a unique measurement. (in our example, the data is currently in wide format).
+
+Knowing the type of data you are using and how to change it is important because you may need to change it depending on the analyses you'd like to run and how you'd like to graph the data.  
+
+#### Wide to Long
+As mentioned above, the current data are in wide format. We can change this to long format a couple of ways. We're only going to go through the three that I see most often. As a warning, I'm starting with the easiest, and working my way down to the least intuitive. 
+
+**pivot_longer**
+I think this is the easiest version to use. We'll need to use the "tidyverse" library. 
+```{r}
+library(tidyverse)
+```
+`pivot_longer()` uses the following structure: 
+`pivot_longer(dataframe, columns containing wide data, names_to, values_to)`
+names_to: specifies what you'd like to call the column that contains the previous column names
+values_to: specifies the name of the column where the scores go
+```{r}
+aggressionDatLong<- pivot_longer(aggressionDat, cols= c("baselineAggression", "postAggression"), names_to = "timePoint", values_to= "aggressionScores")
+
+aggressionDatPipe<- aggressionDat |> pivot_longer(cols= c("baselineAggression", "postAggression"), names_to = "timePoint", values_to= "aggressionScores")
+```
+**Note:** remember to save the data to your environment. 
+
+#### Learning Outcome 1 Practice
+1. Open the relig_income dataset.
+```{r}
+data(relig_income)
+```
+
+2. Restructure the dataset so that it is in long format. 
+```{r}
+relig_income_long<- relig_income |> pivot_longer(cols= colnames(relig_income)[2:11], names_to="incomeBracket", values_to="frequency")
+```
+
+**gather** 
+`gather()` is another function in tidyr that can be used to.
+gather has the following arguments `gather(dataframe, key, value, columns to act on)`
+key- what you'd like the column containing old column names to be called
+value- what you'd like the scores column to be called
+
+```{r}
+aggressionDatLong2<-gather(aggressionDat, key= "Timepoint", value= "Aggressionscore", c("baselineAggression", "postAggression"))
+```
+
+**melt**
+`melt()` is a function in the reshape2 library. It's another way to create long data
+```{r}
+library(reshape2)
+```
+`melt()` uses the following arguments: 
+`melt(dataframe, id.vars, measure.vars, variable.name, value.name)`
+```{r}
+aggressionDatLong3<- melt(aggressionDat, id.vars= c("subjNo","ageGroup","parentReportGender", "condition"), measure.vars = c("baselineAggression", "postAggression"), variable.name = "timePoint", value.name="aggressionScore")
+```
+
+###practice: 
+
+1. open the billboard dataset. 
+```{r}
+data(billboard)
+```
+2. convert it from wide to long format. 
+```{r}
+billboardLong<- billboard |> pivot_longer(cols= c(colnames(billboard)[4:79]), names_to= "weeks", values_to="position", values_drop_na = TRUE)
+```
+
+```{r}
+melt(billboard, id.vars= colnames(billboard)[1:3], measure.vars= colnames(billboard)[4:79], variable.name = "week", value.name="ranking")
+```
+
+
+### Learning Outcome 2: Transform data from long to wide
+As above, we'll restructure the data in three ways. Again, some ways are more intuitive than others, and you just need to know how to use one (but it's good to be familiar with multiples). 
+
+**pivot_wider**
+The pair function for pivot_longer. It has the following arguments: 
+`pivot_wider(dataset, id columns, names_from, values_from)`
+```{r}
+aggressionDatWide<- aggressionDatLong  |> pivot_wider(id_cols= c("subjNo", "ageGroup", "parentReportGender", "condition"), names_from = "timePoint", values_from= "aggressionScores")
+```
+
+```{r}
+aggressionDatWide<- pivot_wider(aggressionDatLong, id_cols= c("subjNo", "ageGroup", "parentReportGender", "condition"), names_from = "timePoint", values_from= "aggressionScores" )
+```
+
+**spread** 
+is the pair function for gather. It has the following arguments: 
+`spread(data, key, value, columns to make wide)`
+key = timepoint; value = aggression score
+```{r}
+aggressionDataWide2<- spread(aggressionDatLong, key= "timePoint", value="aggressionScores")
+```
+
+**dcast**
+cast functions are the pairs to melt. `dcast()` specifically is used for dataframes. 
+dcast has the following arguments: 
+`dcast(data, formula)`
+```{r}
+datWide3 <- dcast(aggressionDatLong, formula= subjNo+ ageGroup+parentReportGender+condition~timePoint)
+```
+**Note:** dcast is really not intuitive. I pretty much determine the correct order through trial and error every time. 
+
+#### Learning Outcome 2: Practice
+1. Open the ChickWeight dataset.
+```{r}
+data("ChickWeight")
+```
+
+2. Convert it from long to wide format. 
+```{r}
+ChickWeightWide<- pivot_wider(ChickWeight, id_cols = c("Chick","Diet"), names_from = "Time", values_from= "weight",names_prefix = "Day")
+
+```
+
+3. Convert from wide to long. 
+```{r}
+ChickWeightLong<- ChickWeightWide |> pivot_longer(cols=c(colnames(ChickWeightWide)[3:14]), names_to="Time", values_to="Weight")
+```
+
+
+### A note on pipes for data restructuring
+A lot of the functions we've covered above can also be used with pipes. Here, we'll go through some ways that you can use pipes to restructure your data. 
+
+First, remember that pipes are used in the following way 
+
+`dataframe %>% function(function arguments)`
+
+you can use some of the commands we've already used in a different structure
+**pivot_longer w/pipes**
+`data %>% pivot_longer(columns used, name for "name" column, name for "value column")`
+
+###Practice: 
+
+1) open sleep data set
+```{r}
+data(sleep)
+```
+
+2) identify the type of data (wide/long)
+long data; multiple rows per participant
+
+3) change it to the other type
+```{r}
+sleepWide<- sleep |> pivot_wider(id_cols= "ID", names_from= "group", values_from = "extra", names_prefix = "group")
+```
+
+4) Go back to the chick weight dataset and take all data from chick 3 and put it in wide format 
+```{r}
+chickThree<- subset(ChickWeight, ChickWeight$Chick==3)
+ChickThreeTwo<-chickThree |> pivot_wider(id_cols= c("Chick", "Diet"), names_from = "Time", values_from="weight")
+```
+
+```{r}
+chickThreeWide<- ChickWeight |> filter(Chick==3) |>pivot_wider(id_cols= "Diet", names_from= "Time", values_from="weight")
+```
+
+
+### Learning Outcome 3: Join data sets in R
+Some times, we have datasets that we need to join or merge (e.g. participant demographics in one file and responses in a second). We can combine these datasets using "join." If you've ever used/heard of SQL, join works the same way in R
+
+We'll practice on the following code: 
+Make a data frame with subject number and simulated anxiety scores
+```{r}
+#find an anxiety scale to find range of possible scores
+#Hamilton anxiety rating scale (0 no anxiety; <17 mild;18-24- mild/moderate, 25-30- moderate/severe ;30- 56- severe)
+subjNo <- aggressionDat$subjNo
+anxietyScore <- sample(0:56, 48, replace = TRUE)
+anxietyDat <- cbind.data.frame(subjNo, anxietyScore)
+```
+use `left_join()`
+```{r}
+library(dplyr)
+aggressionAnxietyDat<- left_join(aggressionDat, anxietyDat, by="subjNo")
+```
+
+`right_join()` does the same thing, but starts on the right. 
+
+#### Learning Outcome 3 Practice
+1. Create a dataframe (n=48) that includes subject numbers and executive function scores (ranging from 0-16).
+```{r}
+EFScore <- sample(0:16, 48, replace = TRUE)
+EFDat <- cbind.data.frame(subjNo, EFScore)
+```
+
+2. Join your dataset in #1 to the original Aggression dataset. 
+```{r}
+EFAggression <- left_join(aggressionDat, EFDat)
+```
+
+### Learning Outcomes 4 & 5: Use functions to clean data (and pipes)
+Now that we've covered how to restructure data, we'll talk about ways to clean it. These are just some of the functions I find myself using, and there are certainly more. This section is a bit longer, so there will be practice questions mixed in. 
+
+**Changing levels** 
+As we talked about before, there are different classes(or types) of data in R. For factors, you can change the specific levels (or categories) within the factor. 
+
+*using levels()*
+Let's take the example from our final dataset (datFinal). We can change parentReportGender to have levels of "boy" and "girl."
+we'll check what class it is first
+```{r}
+class(aggressionAnxietyDat$parentReportGender)
+```
+it's currently a character, so we can change it to a factor using as.factor (which we talked about last week). Then, we can use the function `levels()` to change the data. 
+
+```{r}
+aggressionAnxietyDat$parentReportGenderTwo <-as.factor(aggressionAnxietyDat$parentReportGender)
+levels(aggressionAnxietyDat$parentReportGenderTwo)<- c("girl", "boy")
+levels(aggressionAnxietyDat$parentReportGenderTwo)
+```
+
+Note: because I saved these as different columns, I can directly compare the data held in each to ensure I've changed everything correctly. 
+
+```{r}
+
+```
+
+Also, keep in mind that changing levels of a factor requires you to know **know what levels are currently in your data.** You can check this by either printing the column as I've done above, or using the levels command:
+`factor(data, levels = x,y,z)`
+```{r}
+aggressionAnxietyDat$parentReportGender <- factor(aggressionAnxietyDat$parentReportGender, levels = c("F", "M"), labels = c("girl", "boy"))
+```
+I'd recommend this version, particularly if you have a large data set. 
+
+#### Practice: 
+1. Create a column in the aggression dataset that contains condition as a factor. 
+2. Change the levels to "e" for exclusion and "i" for inclusion. 
+
+```{r}
+aggressionDat$condition <- factor(aggressionDat$condition, levels = c("Exclusion", "Inclusion"), labels = c("e", "i"))
+aggressionDat$condition
+```
+
+3. Check that you have done this successfully. 
+```{r}
+aggressionDat |> select(condition)
+```
+
+**reordering factors**
+You may have noticed that writes levels of a factor in alphabetical order. Sometimes, this is really helpful. Other times, it can complicate statistical models and graphs because there are more meaningful ways to reorder your data. You can reorder the data using relevel. 
+It has the general structure `relevel(column, reference level)`
+```{r}
+levels(aggressionAnxietyDat$parentReportGenderTwo)
+#girl is currently the first reference category 
+aggressionAnxietyDat$parentReportGenderTwo <- relevel(aggressionAnxietyDat$parentReportGenderTwo, ref = "boy")
+```
+If you have more levels, you can specify the order in your factor function 
+
+`factor(data, levels= order of levels)`
+
+#### Practice
+1. Reorder the condition variable in your final dataset so that inclusion is the reference category. 
+```{r}
+aggressionAnxietyDat$condition<- as.factor(aggressionAnxietyDat$condition)
+levels(aggressionAnxietyDat$condition)
+aggressionAnxietyDat$condition<- relevel(aggressionAnxietyDat$condition, ref = "Inclusion")
+```
+
+**Reverse Coding**
+For those of you who have survey data, you may be interested in using a function to reverse code certain items. You can use `recode()` to do so. 
+`recode(column to be coded, what recode looks like)`
+
+I'm going to make a new column to demonstrate this.
+```{r}
+aggressionAnxietyDat$preferenceLike<- sample(c("Includer", "Excluder"), nrow(aggressionAnxietyDat), replace = TRUE)
+aggressionAnxietyDat$likeExcluder <- sample(1:5, nrow(aggressionAnxietyDat), replace = TRUE)
+aggressionAnxietyDat$likeIncluder<- sample(1:5, nrow(aggressionAnxietyDat), replace = TRUE)
+```
+To reverse code it, we would write
+`recode(data, 'how to recode')`
+There is also a recode in the car package
+```{r}
+#reverse score the excluder 
+library("car")
+
+aggressionAnxietyDat$likeExcluderRev<- 
+car:: recode(aggressionAnxietyDat$likeExcluder, recodes = "'1'=5; '2'=4; '4'=2;'5'=1")
+
+aggressionAnxietyDat |> mutate()
+```
+Note: you'll notice that I wrote "car::" before the record function. This is necessary sometimes. Remember, the libraries are made by **different** people. People use the same words for different functions. So we need to tell R which of the functions we want to use. 
+
+**separate**
+we can also use separate to take information in one column and place it in multiple columns
+separate uses the following arguments:
+`separate(data, columns, into, sep)`
+let's look at the subject column in our dataset
+```{r}
+aggressionAnxietyDat |> separate(subjNo, into = c("condition2", "subjNo"), sep = 1)
+#sep can also be a character, like a comma or a hyphen sep= "-"
+```
+
+**Mutate** 
+When you are cleaning data, there are occasionally instances where you need to use your current data to create new columns. Mutate can be used for many applications, including conversions (Dev Psych: Days to Months to Years approximation; Temperature from C to F).
+
+To practice using Mutate, we're going to use a messier dataset
+```{r}
+data("starwars")
+```
+
+If you open the dataset, you can see that we have both height and mass variables. You can see that height is in cm, so we can convert height to meters
+```{r}
+newHeight<- starwars |> mutate(heightM= height/100) |> select(height, heightM)
+```
+
+---
+title: "ggplot notes part 1"
+author: "Ryan Taintor"
+date: "2026-10-22"
+output: html_document
+---
+
+# Learning Outcomes
+
+By the end of this class, students should be able to: 
+- Transform data to appropriate formats for graphs
+- Create bar graphs,histograms, scatterplots, line graphs, and box plots in R 
+- Change aesthetic properties of graphs, including themes and colors
+- Incorporate third variables into graphs 
+
+**Notes:** There are several ways that you can graph in R. In today's class, we'll be focusing primarily on `ggplot()`. It's my personal favorite way to graph because you can customize so many things. We won't be able to go through all of them, but today's class will serve as an introduction to graphing and an introduction to different types of customization. 
+
+## Learning Outcome 1: Transform data to appropriate formats for graphs
+We've already talked about how to transform data into wide and long format. For some of you, you may need to create a data frame that contains summary statistics to graph (e.g. bar graphs). Before we talk about how to make the graphs, I'm going to show you one way you can make a summary data frame. 
+
+**summarySE**
+To do this, we're going to use a function called `summarySE()`. It's in the Rmisc package
+```{r}
+library(Rmisc)
+```
+
+We'll try this with the diamonds dataset (located in ggplot). Specifically, we'll create a summary of price by color. 
+
+Note: If you have a slow computer, make a subset of the diamonds dataset (typically, I use above 1 carat, but choose your favorite dimension)
+```{r}
+library(tidyverse)
+data(diamonds)
+```
+The structure for summarySE is: 
+`summarySE(data, measurevar(the variable you want to summarize), grouping variables, confidence interval)`
+```{r}
+diamondsSummary<- summarySE(diamonds, measurevar= "carat", groupvars = "color")
+```
+
+alternatively, you can use pipes to summarize your data and get it set up in the format you need for graphing. 
+
+To do this, we could use the `group_by()` function and the `summarise()` function 
+
+```{r}
+summaryDiamondsTwo<- diamonds |> 
+  group_by(color) |> summarise(meanCarat= mean(carat), sdCarat=sd(carat))
+```
+
+
+### Learning Outcome 1: Practice 
+1. Open the penguins dataset. Create a dataset containing a summary of the flipper length by species.
+```{r}
+library(palmerpenguins)
+data(penguins)
+```
+
+```{r}
+summaryPenguins<- summarySE(penguins, measurevar = "flipper_length_mm", groupvars="species", na.rm=TRUE)
+        #CI = sample mean + confidence level*sample          
+        #stdev/sqrt n 
+```
+
+### General Graphing Notes:
+we'll be talking about lots of ways you can make graphs. Things that we won't talk about today (but may be helpful):
+- APA style graphs https://rdrr.io/cran/jtools/man/theme_apa.html
+```{r}
+library(jtools)
+```
+
+## Learning Outcomes 2 & 3:Create bar graphs,histograms, scatterplots, line graphs, and box plots in R. Change aesthetic properties of graphs, including themes and colors
+
+To create graphs, we'll be using `ggplot()`. While some customizations are general (you can do them to any graph), others may feel more specific to one or two types of graphs. As we go through some examples, I'll try to point out which are general or specific. If you have questions, **please be sure to ask**.
+
+We also won't be able to cover everything this week. If you have questions, let me know and I will do my best to include them next week. 
+
+**Notes about ggplot2**
+ggplot makes graphs in layers. I'll try to demonstrate:
+
+Here is an "empty graph" 
+```{r}
+ggplot()
+```
+You'll notice that the Plot window opened on my version of R and contains a gray background. This is a default "empty graph."
+
+The next step is to include a dataset and to include an argument called aesthetics. It will look something like this: 
+
+`ggplot(data, aes(x,y))`
+
+In our case, we'll use the diamonds dataset again and see what happens when we include an x variable. 
+```{r}
+ggplot(diamonds, aes(carat))
+```
+
+You'll notice that now we have an x axis, labeled x with values on it. 
+
+This `ggplot()` section is the base of our graph. We add additional parts using a + sign. 
+
+**histogram** 
+We'll start with histograms because we only need one variable to make one. To do this, we can add `+geom_histogram()` to our code above. 
+
+```{r}
+ggplot(diamonds, aes(carat))+geom_histogram()
+```
+
+**Changing the background**
+I really don't like the gray background (personal preference). So the first customization we'll do is remove the background using a themes argument.
+```{r}
+ggplot(diamonds, aes(carat))+geom_histogram()+ theme_apa()
+```
+It can be used with any graph. 
+
+**Changing colors** 
+There are two additional arguments we can use to change the colors; color and fill. color will change the lines of the bars and fill will change the color of the bars. (this will be true for both histograms and bar graphs). 
+
+Note: color and fill go in the histogram layer
+```{r}
+ggplot(diamonds, aes(carat))+ geom_histogram(fill="lightcoral", color= "black")+theme_classic()
+
+ggplot(diamonds, aes(carat))+ geom_histogram(fill= "#CC99FF")
+```
+**Note**You can also put the color and fill arguments in the `aes()` section. As your graphs get more complicated, you will notice that placement matters and will result in slightly different graphs. We're not going to go that far today though.
+
+**Just because you can use a color scheme, doesn't mean you should** 
+
+#### Histogram Practice: 
+1. Create a histogram of the bill length variable. 
+```{r}
+ggplot(penguins, aes(bill_length_mm))+geom_histogram()
+
+```
+2. Include a theme to change the appearance of your graph.
+```{r}
+ggplot(penguins, aes(bill_length_mm))+geom_histogram()+theme_nice()
+
+```
+
+3. Create a histogram with orange bars and purple lines. 
+```{r}
+ggplot(penguins, aes(bill_length_mm)) + geom_histogram(fill="sienna1", color="blueviolet")+theme_classic()
+
+```
+
+4. **Bonus** Create a histogram with the worst color combination you can think of. 
+```{r}
+
+```
+
+**Bar graph** 
+Next, we'll talk about how to make a bar graph. We can do this the same way we make a histogram, but will use `geom_bar()`. 
+
+We'll practice on the "clarity" column. (I'll use another theme so you can see the differences)
+
+```{r}
+ggplot(diamonds, aes(clarity))+ geom_bar()
+```
+
+**Changing the x and y label axes** 
+You'll notice that our y axis is "count" and our x axis is "clarity"s. These are not particularly informative. We can change these using xlab and ylab. 
+```{r}
+ggplot(diamonds, aes(clarity))+geom_bar(fill= "#66CCFF")+ theme_classic()+ xlab("Clarity of Diamonds")+ ylab("Frequency")+ggtitle("Diamonds")
+# \n allows you to add space at the end 
+```
+
+you can also choose to use labs, with x, y, and title
+```{r}
+ggplot(diamonds, aes(clarity))+ geom_bar()+ theme_classic()+ labs(x= "Diamond clarity", y = "Frequency", title= "Diamonds")
+
+```
+
+**Using means in bar graphs**
+Sometimes, we don't just want the count of a category to make a bar graph. For instance, we may want to use a mean. We can do this by using the summary data frame we made before. 
+
+```{r}
+ggplot(diamondsSummary, aes(color, carat))+ geom_bar(stat="identity", fill="#336699")
+# don't do this without error bars
+```
+
+**standard errors**
+Using this dataset also allows us to include standard error bars or confidence intervals in our plots. We do this by adding a layer called `geom_errorbar(aes(ymin, ymax))`. 
+```{r}
+ggplot(diamondsSummary, aes(color, carat))+ geom_bar(stat="identity", fill= "pink",alpha=.5, color="black")+ theme_classic()+ geom_errorbar(aes(ymin = carat- se, ymax = carat+se, width= .3)) 
+
+```
+
+
+Things I included:
+- width: to get error bars to fit on top of bars
+- alpha: transparency of bars
+
+**Note:** there are several cases where the you may to include the argument `position_dodge()` to get the standard error bars to align with the actual bars on your graph. We may go through an example of this later, but if we don't have time, R cookbook has really good examples of how to do this. 
+
+**adding lines** (hline/vline)
+```{r}
+ggplot(diamondsSummary, aes(color, carat))+ geom_bar(stat="identity")+ geom_errorbar(aes(ymin= carat-se, ymax= carat+se, width=.3))+ geom_hline(yintercept = mean(diamonds$carat), color= "black", linetype = "dashed")+ theme_classic()
+```
+
+Things I changed: 
+- alpha: how transparent a layer is
+- width: how wide something is (can be applied to bars, error bars)
+- linetype: solid, dashed or something else
+- color: changes the color of lines (whether borders or lines)
+- size: changes how big something is 
+**Note:** `geom_vline()` works the same way,but you need to specify where it crosses the x intercept. 
+
+### Practice: 
+1. Create a bar graph for the species column. 
+2. Change the x and y labels to something that is more informative. 
+```{r}
+ggplot(penguins, aes(species))+geom_bar()+theme_classic()+labs(x="Penguin Species", y="Nubber of Penguins", title="Penguins")
+```
+
+
+### Adding a second variable to a bar graph: 
+```{r}
+ggplot(diamonds, aes(clarity, fill = color))+geom_bar()
+
+ggplot(diamonds, aes(clarity, fill = color))+geom_bar(position = position_dodge())
+
+ggplot(mtcars, aes(gear, fill=as.factor(mpg)))+geom_bar()
+ggplot(mtcars, aes(gear, fill=as.factor(cyl)))+geom_bar()
+
+```
+
+**Scatter plot**
+We can make scatter plots using the argument `geom_point()`. We'll make a graph of carat by price. 
+```{r}
+ggplot(diamonds, aes(price, carat))+geom_point()
+ggplot(diamonds, aes(price, carat))+geom_point(shape = 13, colour = "red")+geom_smooth(method = "lm", colour = "black")
+
+```
+```{r}
+ggplot(diamonds, aes(price, carat, color = cut))+geom_point()
+```
+
+
+#jitter()
+```{r}
+
+```
+
+### Practice
+- make a scatter plot of bill length and bill depth. 
+```{r}
+ggplot(penguins, aes(bill_length_mm, bill_depth_mm))+geom_point()
+```
+
+- modify the graph to include at least 2of the style elements we talked about
+```{r}
+ggplot(penguins, aes(bill_length_mm, bill_depth_mm))+geom_point( colour = "cadetblue")+geom_smooth(method = "lm", linetype = "longdash", colour = "red")
+
+ggplot(penguins, aes(bill_length_mm, bill_depth_mm))+geom_point( colour = "cadetblue")+geom_smooth(method = "lm", linetype = "longdash", colour = "red", se= FALSE) #THIS GETS RID OF THE GREY STANDARD ERROR ZONE AROUND THE REGRESSION LINE
+```
+
+**Note:**In this case, `geom_point()` is the best option to make our scatter plot. If you work with small datasets, the points may be overlapping and make it look like you have less data. In these cases, you can use `geom_jitter()`, which will offset the dots slightly and allow you to see each participant.  
+```{r}
+ggplot(diamonds, aes(price))+geom_boxplot()
+ggplot(diamonds, aes(color, price))+geom_boxplot()
+
+```
+
+```{r}
+ggplot(mtcars, aes(as.factor(gear), mpg))+geom_boxplot(fill = "aquamarine")+geom_jitter(color="blue")
+```
+
+**Inserting a regression line**
+We can include a regression line into our graph using `geom_smooth()`.
+```{r}
+cor(diamonds$carat, diamonds$price)
+```
+We can customize whether the regression line has a confidence interval surrounding it. You may be asking yourself **what confidence interval**. Carat and price are very highly correlated. let's use an mtcars example to see how we can change it. 
+w/ 95% confidence interval shaded
+
+####Practice: 
+1. Create a scatter plot of the body mass and flipper length variables. 
+```{r}
+
+```
+2. Change the color of the points to your favorite color. 
+```{r}
+
+```
+3. Change the shape of the points. 
+```{r}
+
+```
+4. Add a line of best fit to your scatter plot. 
+```{r}
+
+
+```
+
+**Line graphs**
+Line graphs follow a similar to scatterplots, but use the geom_line function. Color customizations follow the same rules as scatterplots. 
+include group in aes
+```{r}
+ggplot(diamonds, aes(price, carat))+geom_line()
+data("ChickWeight")
+ggplot(ChickWeight, aes(Time, weight, group = Chick, color=Chick))+geom_line()
+```
+
+
+
+I won't talk as much about these graphs, but happy to answer questions. 
+
+**Box plots**
+I hope that the pattern is starting to make sense, but the only difference with a box plot is that you'll use `geom_boxplot()`. 
+
+
+```{r twoVariableBoxplot}
+ggplot(diamonds, aes(y= price))+geom_boxplot()
+ggplot(diamonds, aes(x= price))+geom_boxplot()
+ggplot(diamonds, aes(x= cut, y= price))+geom_boxplot()
+```
+
+
+
+
+### Violin plot
+```{r}
+ggplot(diamonds, aes(cut, price))+geom_violin()
+```
+
+```{r}
+ggplot(diamonds, aes(cut, price))+geom_violin(fill = "aquamarine", color="cadetblue")+geom_jitter(color="red", alpha = .05)
+```
+
+### Practice: 
+1. Create a boxplot for flipper length.
+```{r}
+ggplot(penguins, aes(flipper_length_mm))+geom_boxplot()
+```
+
+2. Create boxplots of flipper length for each species.
+```{r}
+ggplot(penguins, aes(species, flipper_length_mm))+geom_boxplot()
+```
+
+3. **Bonus** play around with fill and color. What changes about your boxplots? 
+```{r}
+ggplot(penguins, aes(species, flipper_length_mm))+geom_boxplot(fill = "red", color="black")+theme_linedraw()+ggtitle(label= "Species Flipper Length")
+
+```
+
+## Learning Outcome 4:Incorporate third variables into graphs
+There are many ways that we can include third variables. 
+
+For histograms/bar graphs: 
+use fill = 
+price histogram, how i can add color as another variable? 
+```{r}
+ggplot(diamonds, aes(carat))+geom_histogram(fill = "orange")
+```
+
+For scatter plots: 
+color = 
+for scatterplot of price, carat, how can I add cut as another variable?
+```{r}
+ggplot(diamonds, aes(price, carat))+geom_point(color="black")
+```
+
+Rather than having all bars/dots/lines the same color, you can have them change by using various packages and by looking up a few color codes online. 
+
+If you don't like the colors, we can specify specific ones using `scale_fill_manual()` OR using a package called R color brewer `scale_color_brewer()`  or viridis. 
+(need to specify option for color scales)
+We'll walk through these together because I think it's helpful to see what color combinations exist and how you can use them in a bar graph or a scatter plot.
+```{r}
+ggplot(mtcars, aes(as.factor(gear), fill = as.factor(gear)))+geom_bar(color="black")+scale_fill_manual(values = c("#FFCC99","#FFFFCC","#ccccff" ))+theme_classic()
+```
+`scale_color_manual(values = #)`; 
+```{r}
+ggplot(mtcars, aes(mpg, hp, color=as.factor(gear))) +geom_point()+scale_color_manual(values=c("#ffcc99","#ffffcc","#ccccff"))+theme_classic()
+```
+
+R ColorBrewer
+`scale_color_brewer(palette=)`
+```{r}
+library(RColorBrewer)
+ggplot(diamonds, aes(carat, fill=cut ))+geom_histogram()+scale_fill_brewer(palette= "Blues")
+
+ggplot(diamonds, aes(carat, price, color=cut))+geom_point()+scale_color_brewer(palette = "Purples")
+```
+
+Viridis
+`scale_color_viridis()`
+```{r}
+library(viridis)
+library(ggplot2)
+ggplot(diamonds, aes(carat, fill = cut))+ geom_histogram(position = position_dodge())+scale_fill_viridis(option = "inferno", discrete = TRUE)
+
+ggplot(diamonds, aes(carat, price, color=cut))+geom_point()+scale_color_viridis(discrete = TRUE, option = "magma")
+```
+
+
+### Learning Outcome 4 Practice. 
+1. Create a graph of bill length and island
+```{r}
+library(ggplot2)
+ggplot(penguins, aes(island, bill_length_mm))+geom_boxplot()+theme_classic()+geom_jitter(alpha = .3)
+```
+
+2. In some way, include species as a third variable in this graph. 
+```{r}
+ggplot(penguins, aes(island, bill_length_mm,fill = species, color=species))+geom_boxplot()+theme_classic()+geom_jitter(alpha = .3)+scale_fill_viridis(discrete = TRUE, option = "H")+scale_color_viridis(discrete = TRUE, option = "H")
+```
+
+3. Create a graph of bill length and bill depth
+```{r}
+ggplot(penguins, aes(bill_length_mm, bill_depth_mm))+geom_point()
+
+```
+4. In some way, include species as a third variable.
+```{r}
+ggplot(penguins, aes(bill_length_mm, bill_depth_mm, color= species))+geom_point()
+
+ggplot(penguins, aes(bill_length_mm, bill_depth_mm, color= species))+geom_point()+scale_color_viridis(discrete = TRUE, option = "magma")
+```
+
+---
+title: "ggplot part 2"
+author: "Amanda Mae Woodward"
+date: "2026-10-29"
+output: html_document
+---
+
+
+# Learning Outcomes
+By the end of this class, students should be able to: 
+- Explain how to alter information in the legend 
+- Describe how to use facet wrap
+- Explain how to export graphs
+
+
+### Learning Outcome 1: Explain how to alter information in the legend
+It can also be helpful to understand how to modify your legend: 
+`+ theme(legend.position="none")` will remove the legend. You can also choose to move the legend to the top or bottom of the graph
+
+Let's try this on a graph from the diamonds dataset: 
+```{r}
+library(tidyverse)
+ggplot(diamonds, aes(color, price, fill=color))+geom_boxplot()
+ggplot(diamonds, aes(color, price, fill=color))+geom_boxplot()+theme(legend.position = "none")
+
+ggplot(diamonds, aes(color, price, color= cut))+ geom_point()# not super helpful 
+```
+
+We can also change the location: 
+```{r}
+ggplot(diamonds, aes(color, price, fill=color))+geom_boxplot()+theme(legend.position = "top")
+```
+top, left, right, bottom, or none 
+
+To Change the legend title, you can use a couple of different codes, depending on the type of data: 
+`scale_color_manual(name="Title")` works for scatter plots filled in with a factor
+`scale_fill_manual(name="Title)` should work for a bar graph filled in by a factor
+`scale_color_continuous()` and `scale_fill_continuous()` should work for a numeric fill
+```{r}
+ggplot(diamonds,aes(color,price, fill = color))+geom_boxplot()+scale_fill_manual(values = c("red","orange","yellow","green", "blue", "purple","pink"),name = "Color of Diamonds")
+```
+
+### Practice:
+1) make a graph of bill length and bill depth. Include island as a third variable
+```{r}
+ggplot(penguins, aes(bill_len, bill_dep, color=island))+geom_point()
+```
+
+2) Move the legend to the top of the graph
+```{r}
+ggplot(penguins, aes(bill_len, bill_dep, color=island))+geom_point()+theme(legend.position = "top")
+```
+
+3) Remove the legend from the graph 
+```{r}
+ggplot(penguins, aes(bill_len, bill_dep, color=island))+geom_point()+theme(legend.position = "none")
+```
+
+4) Change the title of the legend
+```{r}
+ggplot(penguins, aes(bill_len, bill_dep, color=island))+geom_point()+scale_color_manual(name= "Islands")
+```
+
+5) make a graph of bill length and bill depth. Include flipper length as a third variable
+```{r}
+ggplot(penguins, aes(bill_len, bill_dep, color= flipper_len))+geom_violin()+geom
+```
+
+### Learning Outcome 2: Describe how to use facet wrap
+Facet Wrap allows us to incorporate a third variable in another way. Specifically, it panels graphs so that we can make an individual graph for each level of a factor.
+
+we need to make a graph and save it 
+```{r}
+ggplot(diamonds, aes(color, price, color= cut))+ geom_boxplot()+facet_wrap(~cut)
+
+
+```
+
+```{r}
+colorPriceGraph <- ggplot(diamonds, aes(color, price, color=cut))+geom_boxplot()
+colorPriceGraph+facet_wrap(~cut)
+```
+
+### change labels on the axes
+change levels beforehand
+```{r}
+levels(diamonds$cut)<- c("Fair Cur", "Good Cut", "Very Good Cut", "Premium Cut", "Ideal Cut")
+ggplot(diamonds, aes(color, price, color=cut))+geom_boxplot()+facet_wrap(~cut)
+```
+
+make a vector called labels. use `labeller=as_labeller())` in `facet_wrap()`
+```{r}
+labels<- c("Fair Cut"="Fair", "Good Cut"="Good", "Very Good Cut"="Very Good", "Premium Cut"="Premium", "Ideal Cut"="Ideal")
+ggplot(diamonds, aes(color, price, color=cut))+geom_boxplot()+facet_wrap(~cut, labeller=as_labeller(x=labels))
+```
+
+### Practice: 
+1) create a facet wrap graph to generate a scatterplot of mpg and hp based on the number of cylinders a car has
+```{r}
+ggplot(mtcars, aes(mpg, hp, color=gear))+geom_point()+facet_wrap(~gear)
+```
+
+### Learning Outcome 3: Explain how to export graphs
+to export graphs, I use the command `ggsave()`
+Specifically, you can use the following arguments: 
+`ggsave("name of graph", width, height, units, dpi)`
+I don't usually specify a path in ggsave, but make sure my r code is in the directory I'd like it to be saved in. you can check your working directory by using this code
+```{r}
+library(palmerpenguins)
+library(viridis)
+data("penguins")
+ggplotExample<- ggplot(penguins, aes(species, flipper_length_mm, fill=island))+geom_boxplot()+scale_fill_viridis(discrete = TRUE, option=magma, name="Island Name")+theme_classic()+ggtitle(label="Penguin Flipper Length Across Species and Islands")+xlab("Species Name")+ylab("Flipper Length in Millimeters")+theme(text= element_text(family = "Times New Roman", size = 18))
+```
+make a graph to save
+```{r}
+ggsave("PenguinFlipperLength.tiff")
+```
+you can change your working directory using this code: 
+```{r}
+
+```
+
+---
+title: "Stats in R"
+author: "Ryan Taintor"
+date: "2026-11-10"
+output: html_document
+---
+
+# Learning Outcomes:
+By the end of today's class, students should be able to: 
+- obtain descriptive statistics in R
+- conduct common parametric analyses in R
+- conduct common nonparametric analyses in R
+
+**Disclaimer:** Covering every type of analysis in R could be an entire course by itself. Today, we'll cover **some** analyes you can do. If there are additional analyses you'd like to cover, please let me know and I'm happy to upload supplemental code or cover it in a later class (there is flexibility in the last couple of weeks!). 
+
+Additionally, we will **not** cover interpretations in depth in this class. The goal is to teach you how to use R to run the tests, and adding interpretations for each test could make this into several semester long courses. However, if you have questions about how to interpret statistics, please let me know and I can adjust our course material. I am happy to talk about interpretations in office hours, or you will learn about them in your statistics courses.
+
+We'll use data from a student mental health survey collected last year. 
+#open libraries
+```{r}
+library(tidyverse)
+library(readr)
+library(modeest)
+```
+
+
+## Import the data
+
+```{r}
+read_csv("students_mental_health_survey fall 2025.csv")
+getwd()
+```
+
+
+### Learning Outcome 1: Obtaining descriptive statistics in R
+We've gone through some of these already, but I want to make sure we're on the same page. For descriptive statistics, we'll mostly focus on the measures of central tendency and measures of variability. 
+
+#### Central Tendency
+
+##### Mean 
+```{r}
+mean(smhSurvey$cortisolLevel)
+```
+##### Median
+```{r}
+median(smhSurvey$cortisolLevel)
+```
+
+##### Mode
+```{r}
+mfv(smhSurvey$cortisolLevel)
+```
+
+##### Pipes
+```{r}
+library(tidyverse)
+smhSurvey |> summarize(meanCortisol= mean(cortisolLevel), medianCortisol= median(cortisolLevel), modeCorticol= mfv(cortisolLevel)) 
+```
+```{r}
+class(smhSurvey$sleepQuality)
+smhSurvey$sleepQuality <- as.factor(smhSurvey$sleepQuality)
+
+mfv(smhSurvey$cortisolLevel[smhSurvey$sleepQuality=="Poor"])
+
+smhSurvey |> group_by(sleepQuality)|> reframe(meanCortisol= mean(cortisolLevel), medianCortisol= median(cortisolLevel), modeCorticol= mfv(cortisolLevel)) 
+```
+
+
+
+#### Variability
+
+##### Range
+```{r}
+range(smhSurvey$cortisolLevel)
+25-5
+```
+
+##### Interquartile Range
+```{r}
+IQR(smhSurvey$cortisolLevel)
+```
+
+##### Standard Deviation
+```{r}
+sd(smhSurvey$cortisolLevel) #typical distance from the mean
+```
+
+##### Variance
+```{r}
+var(smhSurvey$cortisolLevel)
+```
+
+##### Pipes
+```{r}
+smhSurvey |> summarize(sdCortisol=sd(cortisolLevel), IQR= IQR(cortisolLevel), var= var(cortisolLevel))
+```
+
+##### Summary
+```{r}
+summary(smhSurvey$cortisolLevel)
+```
+##### bringing it all together
+```{r}
+
+```
+
+#### Z Score
+
+The other thing that we'll put in this section is how to create a z score in your data. This allows us to view one score relative to others, even if they are collected from different distributions
+
+```{r}
+smhSurvey$cortisolLevelZ <- scale(smhSurvey$cortisolLevel)
+smhSurvey |> select(cortisolLevel, cortisolLevelZ)
+```
+
+##### Learning Outcome 1 Practice
+1) calculate the mean, median, and mode for any data in the our Dataset
+```{r}
+smhSurvey |> summarize(meanCredits= mean(creditLoad), medianCredits= median(creditLoad), modeCredit= mfv(creditLoad))
+
+mean(smhSurvey$creditLoad)
+median(smhSurvey$creditLoad)
+mfv(smhSurvey$creditLoad)
+```
+
+2) what do you notice about these scores? (are they the same? different?)
+#they are the same
+
+3) create z scores for any data in our Dataset. Interpret what participant 3's z score means. 
+```{r}
+smhSurvey$creditLoadZ <- scale(smhSurvey$creditLoad)
+smhSurvey |> select(Participant, creditLoad, creditLoadZ) |> filter(Participant==3)
+```
+
+
+ *Challenge* Graph your data and include the mean median and mode on the graph 
+```{r}
+ggplot(smhSurvey, aes(creditLoad))+geom_histogram()+geom_vline(xintercept = mean(smhSurvey$creditLoad), color="purple", linewidth = 1)+geom_vline(xintercept = median(smhSurvey$creditLoad), color="blue", linewidth = 1)+geom_vline(xintercept = mfv(smhSurvey$creditLoad), color="green", linewidth = 1)
+```
+
+
+### Learning Outcome 2: Conduct common parametric analyses in R
+
+Now that we have covered some descriptive statistics, we'll talk about parametric ones. Parametric statistics are those that rely on assumptions to make inferences from the sample to the population. We'll go through correlations, t-tests, regression, and ANOVA. We'll go through nonparametric tests, or those that rely on less assumptions, in the next section. 
+
+#### Pearson correlation
+We'll practice running correlations using the dataset above. To do this, we'll look at the correlation between cortisol level and credit load
+`cor(x, y)`
+```{r}
+cor(smhSurvey$cortisolLevel, smhSurvey$creditLoad)
+```
+
+```{r}
+ggplot(smhSurvey, aes(cortisolLevel, creditLoad))+geom_point()+geom_smooth(method="lm")
+```
+
+**Note:** It's great that we can see the correlation between these two measures, but we don't have any additional information, ie information related to significance.We can use another function, `cor.test()`, to get information about significance.
+`cor.test(x,y)`
+```{r}
+cor.test(smhSurvey$cortisolLevel, smhSurvey$creditLoad)
+```
+
+We can change whether we our conducting a one tailed or a two tailed test by including an additional argument "alternative." It defaults to a two tailed test, but we can specify a one tailed test in either direction (`"greater"` or `"less"`). The default is `"two.sided"` 
+```{r}
+cor.test(smhSurvey$cortisolLevel, smhSurvey$creditLoad, alternative = "greater")
+# use use= to specify how to handle rows with missing data
+```
+
+### Extra Code about Correlation Tables 
+`cor()` can also be used to create correlation matrices, but need to create a dataframe that is just the variables you'd like to use. 
+`cor(data)`
+```{r}
+cor(smhSurvey[,2:5])
+```
+for heat map of correlations see: http://www.sthda.com/english/wiki/ggplot2-quick-correlation-matrix-heatmap-r-software-and-data-visualization 
+
+#### t-tests
+We can run a variety of t-tests using the same function `t.test()`. 
+
+##### one sample t-test
+A one sample t test can be computed by specifying mu in the arguments. 
+`t.test(variable, mu)`
+```{r}
+t.test(smhSurvey$creditLoad, mu= 15, alternative = "two.sided")
+library(effsize)
+cohen.d(smhSurvey$creditLoad, mu=15, f=NA)
+```
+
+##### two samples t-test
+There are two ways we can use this function when we have two variables (independent or paired). The first is to type our x and y variables in as we did in the correlation function above. 
+```{r}
+summary(as.factor(smhSurvey$extracurricularInvolvement))
+highLowInvolvement<- smhSurvey |> filter(extracurricularInvolvement=="Low"|extracurricularInvolvement=="High")
+#t.test(grp1, grp2, var.equal=TRUE, alternative)
+```
+You'll notice that the top of the t-test output says "Welch's Two sample t-test." This R function automatically assumes that the variances of each group are unequal. If we wanted to run a traditional paired-samples t-test, we need to include another argument. 
+
+OR
+we can type them in as a formula in R. Formulas typically take the form y ~ x. To show you this example, I need to reformat our wide data to long data (using what we did earlier in class!)
+`t.test(dependent variable ~ indepedent variable, data= dataframe)`
+
+```{r}
+t.test(creditLoad ~ extracurricularInvolvement, data= highLowInvolvement, var.equal=TRUE, alternative="two.sided")
+cohen.d(creditLoad~extracurricularInvolvement, data=highLowInvolvement)
+```
+If our data were dependent between observations, we'll run a paired samples t test. The code looks pretty similar to above, but we'll use an additional argument. 
+
+let's use the sleep datset as an example
+```{r}
+data(sleep)
+sleepWide<- pivot_wider(sleep, id_cols = ID, names_from= group, values_from = extra, names_prefix = "group")
+t.test(sleepWide$group1, sleepWide$group2, paired=TRUE, alternative="two.sided")
+cohen.d(sleepWide$group1, sleepWide$group2, paired=TRUE)
+```
+
+Finally, we some times run one tailed vs two tailed tests, just like we did with the correlations. 
+
+##### Correlation and T-test practice
+1. Open the mtcars dataset. Find the correlation between mpg and hp
+```{r}
+data(mtcars)
+cor(mtcars$mpg, mtcars$hp)
+```
+
+2. Conduct a significance test to determine if displacement and miles per gallon significantly correlated. 
+```{r}
+cor.test(mtcars$disp, mtcars$mpg)
+```
+
+3. Conduct a two-tailed t-test examining whether the average mpg differs by transmission (am). 
+```{r}
+t.test(mpg~am, data=mtcars)
+```
+
+4. Conduct a one-tailed t-test examining whether the average displacement(disp) differs engine shape (vs). Specifically, test whether straight engines result in higher displacements.
+```{r}
+t.test(disp~ vs, data=mtcars, alternative="less")
+```
+
+
+#### regression
+Back to the student mental health Dataset we made. The code for a linear regression is really similar (ie identical)  to what we used for t-tests.
+`lm(DV ~ IV, data)`
+```{r}
+lm1 <- lm(creditLoad~sleepQuality, data=smhSurvey) 
+```
+I tend to save my linear models because it allows me to do a few useful things:
+Just like we used   `summary()` to get a summary of our data, we can use the same function to learn more about our models
+```{r}
+summary(lm1)
+```
+`str()` is a function that allows us to learn about the structure of our model. We can use this to get specific pieces of information, or additional information that "underlies" our model (eg residuals and fitted values)
+```{r}
+str(lm1)
+```
+
+**Multiple Regression**
+We can include additional factors and interaction terms to our models: 
+
+```{r}
+lm2<- lm(creditLoad~sleepQuality + stressLevel, data=smhSurvey)
+summary(lm2)
+```
+Using * instead of + will include both the individual predictors AND their interactions
+```{r}
+lm3<- lm(creditLoad~sleepQuality * stressLevel, data=smhSurvey)
+summary(lm3)
+```
+ 
+The : can be used instead of + to include an interaction in your model
+```{r}
+lm4<- lm(creditLoad~sleepQuality + stressLevel + sleepQuality:stressLevel, data=smhSurvey)
+summary(lm4)
+```
+
+**Important:**The class of our data and the way data are entered matter for regression models. 
+
+We may also need to change the reference level for factors.
+`relevel(dat$column, ref="x")`
+
+**Anova**
+There are several ways you can get Anova results in R. There are differences in the ways that they handle interactions, but they are used in the same way. We can use `aov()`, `anova()`, and `Anova()`
+
+```{r}
+aov1 <- aov(creditLoad~sleepQuality, data=smhSurvey)
+summary(aov1)
+library(car)
+Anova(lm1)
+```
+
+ more predictors!
+```{r}
+Anova(lm3)
+a2<- aov(creditLoad~sleepQuality * stressLevel, data=smhSurvey)
+summary(a2)
+```
+ 
+#### Regression and ANOVA practice
+1. Use the mtcars dataset and create a linear model that predicts mpg from cylinder (cyl) and displacement. Print the results
+
+```{r}
+lm5<- lm(mpg~cyl+disp, data=mtcars)
+summary(lm5)
+```
+
+2. Create the same model, but include an interaction term. 
+```{r}
+lm6<- lm(mpg~cyl+disp, data=mtcars)
+summary(lm6)
+```
+
+3. Run an ANOVA predicting hp from the transmission variable. 
+```{r}
+Anova(lm(hp~am, data=mtcars))
+a3<- aov(hp~am, data=mtcars)
+summary(a3)
+```
+
+###Learning Outcome 3: Nonparametric analyses in R
+Nonparametric analyses are run similarly to their parametric versions. In the interest of time, we'll talk about biserial correlations, spearman correlations, Wilcoxon sign rank tests, and binomial tests. 
+
+**biserial correlations**
+Biserial correlations involve a binary outcome and a continuous variable. To run one in R, we need the ltm package. 
+```{r}
+install.packages("ltm")
+library(ltm)
+```
+the function is `biserial.cor(continuous, binary)`. going to use it to see the relationship between sleep quality and anxietyscore
+
+```{r}
+biserial.cor(highLowInvolvement$creditLoad, highLowInvolvement$extracurricularInvolvement, level=1)
+```
+Mathematically, this is the same as the pearson's version. 
+```{r}
+highLowInvolvement$extracurricularInvolvement2<- as.factor(highLowInvolvement$extracurricularInvolvement)
+
+levels(highLowInvolvement$extracurricularInvolvement)<-c(1,0)
+
+highLowInvolvement$extracurricularInvolvement2<- as.numeric(levels(highLowInvolvement$extracurricularInvolvement2)[highLowInvolvement$extracurricularInvolvement2])
+
+cor(highLowInvolvement$creditLoad, highLowInvolvement$extracurricularInvolvement2)
+```
+
+**spearman's rho**
+We can calculate spearman's rho and kendall's tau the same way. We just need to use the "method" argument for `cor.test()`. Correlations we can run with ordinal data
+```{r}
+cor.test(smhSurvey$depressionScore, smhSurvey$stressLevel, method ="spearman")
+cor.test(smhSurvey$depressionScore, smhSurvey$stressLevel, method = "kendall")
+```
+
+
+**Wilcoxon sign rank test**
+This is the nonparametric version of the t-test. It has the same arguments. We'll do one as an example. 
+`wilcox.test()`
+```{r}
+wilcox.test(stressLevel~extracurricularInvolvement, data=highLowInvolvement)
+```
+
+**chi squared tests** 
+Goodness of fit test: do our data differ from expected proportions? 
+Test of independence: are our two variables related
+
+chi squared tests compare observed frequencies versus expected frequencies
+
+chisquare goodness of fit test allows us to answer this question. to do this, we're going to use the function `chisq.test()`
+
+```{r}
+frequency<- c(80, 108, 112, 126, 77, 81)
+prob<- c(.17, .17, .17, .17, .16, .16)
+chisq.test(frequency, p=prob)
+```
+
+**binomial tests**
+We use binomial tests to determine if something happens more often than chance. The function is binom.test and it has the following arguments: 
+`binom.test(successes, totalScores, probability)`
+
+```{r}
+binom.test(10, 20, p= .25)
+```
+
+for instance, if we have 10 true/false statements, and get 6 right. Does this differ from chance? 
+```{r}
+binom.test(6, 10, .5)
+```
+This is a two-tailed test, but can also do one tailed by specifying the alternative. 
+
+20 questions, 5 choices, and want to know probability of getting 14 correct
+```{r}
+binom.test(14, 20, .2)
+```
+
+
+#### Learning Outcome 3 practice: 
+1. using the mtcars dataset, run a correlation to determine the relationship between engine shape (vs) and hp. What test did you run and why? 
+
+biserial correlation b/c one variable is binary and the other is continuous
+```{r}
+
+```
+
+2. Run a wilcoxon sign rank test to determine if cylinder and gears have different means. 
+```{r}
+
+```
+
+3. Run a binomial test to determine if the number of cars with manual transmission differs from chance. (hint: use the ? feature to learn more about the dataset.)
+
+
+```{r}
+
+```
+
+---
+title: "Stats in R part 2"
+author: "Ryan Taintor"
+date: "2026-11-17"
+output: html_document
+---
+
+---
+title: "stats in R pt 2"
+author: "Ryan Taintor"
+date: "2026-11-17"
+output: html_document
+---
+
+some of the additional stats we'll need: 
+ - moderation
+ - mediation 
+ - logistic regression 
+ - linear mixed effects models 
+ - k means cluster analysis
+ 
+ 
+# moderation
+This is a type of analysis where a variable (third variable) affects the strength of the relationship between two other variables (outcome and predictor).
+
+lm(outcome ~ predictor* moderator, data= dat)
+
+```{r}
+library(tidyverse)
+data(starwars)
+
+```
+
+## Question: Does sex moderate the relationship between height and mass? 
+
+```{r}
+lm1<- lm(mass ~ height * sex, data= starwars)
+summary(lm1)
+```
+
+```{r}
+library(ggeffects)
+a<- ggpredict(lm1, terms= c("sex"))
+plot(a)
+```
+
+## Question2: Does birth year moderate the relationship between mass and height? 
+```{r}
+lm2<- lm(mass~ height* birth_year, data=starwars)
+summary(lm2)
+```
+
+```{r}
+b<- ggpredict(lm2)
+plot(b)
+library(interactions)
+interact_plot(lm2, pred= height, modx= birth_year)
+```
+
+# mediation
+the way that x and y are related is through a third variable (the mediator)
+
+```{r}
+library(mediation)
+```
+
+Mediation occurs when there is seemingly a relationship between x and y. In reality x predicts a mediator that in turn predicts y. This is often used when discussing mechanisms. There are different ways to do a mediation analysis. Baron and Kenny is a traditional approach, but has some issues. 
+
+Preacher and Hayes created a new approach that removes some of the issues with Baron and Kenny. This is shown in the mediator package. 
+need to create two models: 
+1) predict the mediator from x
+2) predict y from x and the mediator 
+
+## Question: Does birth_year mediate the relationship between height and mass? 
+```{r}
+starwars2<- (starwars)
+lma<- lm(birth_year ~ height, data=starwars2)
+summary(lma)
+lmb<- lm(mass ~ birth_year+height, data=starwars2)
+summary(lmb)
+med<-mediate(lma, lmb, treat= "height", mediator= "birth_year")
+summary(med)
+```
+Interpretation: 
+Total Effect: tells relationship between x and y (indirect and direct effect)
+ADE: tells about whether there is a direct effect between x and y
+ACME: tells use where the relationship is mediated 
+
+# logistic regression 
+linear regression with a dichotomous outcome 
+
+```{r}
+data(sleep)
+a1<- aov(extra~group + ID, data = sleep)
+summary(a1)
+```
+
+```
+a2<- aov(extra~group + Error(ID), data = sleep)
+summary(a2)
+```
+```{r}
+library(lme4)
+library(lmerTest)
+library(ez)
+```
+```{r}
+data("ChickWeight")
+lmer(weight~Diet+(Time|Chick), data=ChickWeight)
+```
+
+
+```{r}
+lme1<- lmer(weight~Diet+(Time|Chick), data=ChickWeight)
+summary(lme1)
+```
+
+```
+
+
