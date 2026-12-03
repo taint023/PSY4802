@@ -2,16 +2,20 @@
 title: "Nancekivell replication"
 author: "Ryan Taintor"
 date: "2026-11-25"
-output: html_document
+output:
+  word_document: default
+  html_document: default
 ---
-
-```{r}
-lssNumeric <- read_csv("Learning+Styles+Survey_November+24,+2026_09.57 Numeric.csv")
-```
-
 ```{r}
 library(readr)
 library(lsr)
+library(readr)
+library(factoextra)
+library(cluster)
+```
+
+```{r}
+lssNumeric <- read_csv("Learning+Styles+Survey_November+24,+2026_09.57 Numeric.csv")
 ```
 
 ```{r}
@@ -57,7 +61,7 @@ lssNumeric$essential10RE <- recode(lssNumeric$`essential10*`, recodes="1=6; 2=5;
 lssNumeric$essential12RE <- recode(lssNumeric$`essential12*`, recodes="1=6; 2=5;3=4; 4=3; 5=2; 6=1")
 ```
 
-#column 1
+#column 1 mean, SD, t-test 
 ```{r}
 mean(lssNumeric$essential1, na.rm = TRUE)
 sd(lssNumeric$essential1, na.rm = TRUE)
@@ -65,98 +69,98 @@ t.test(lssNumeric$essential1, mu= 3.5, alternative = "two.sided")
 cohensD(lssNumeric$essential1, mu=3.5)
 ```
 
-#column 2
+#column 2 mean, SD, t-test 
 ```{r}
 mean(lssNumeric$essential2, na.rm = TRUE)
 sd(lssNumeric$essential2, na.rm = TRUE)
 t.test(lssNumeric$essential2, mu= 3.5, alternative = "two.sided")
 cohensD(lssNumeric$essential2, mu=3.5)
 ```
-#column 3
+#column 3 mean, SD, t-test 
 ```{r}
 mean(lssNumeric$essential3, na.rm = TRUE)
 sd(lssNumeric$essential3, na.rm = TRUE)
 t.test(lssNumeric$essential3, mu= 3.5, alternative = "two.sided")
 cohensD(lssNumeric$essential3, mu=3.5)
 ```
-#column 4
+#column 4 mean, SD, t-test 
 ```{r}
 mean(lssNumeric$essential4RE, na.rm = TRUE)
 sd(lssNumeric$essential4RE, na.rm = TRUE)
 t.test(lssNumeric$essential4RE, mu= 3.5, alternative = "two.sided")
 cohensD(lssNumeric$essential4RE, mu=3.5)
 ```
-#column 5
+#column 5 mean, SD, t-test 
 ```{r}
 mean(lssNumeric$essential5RE, na.rm = TRUE)
 sd(lssNumeric$essential5RE, na.rm = TRUE)
 t.test(lssNumeric$essential5RE, mu= 3.5, alternative = "two.sided")
 cohensD(lssNumeric$essential5RE, mu=3.5)
 ```
-#column 6
+#column 6 mean, SD, t-test 
 ```{r}
 mean(lssNumeric$essential6, na.rm = TRUE)
 sd(lssNumeric$essential6, na.rm = TRUE)
 t.test(lssNumeric$essential6, mu= 3.5, alternative = "two.sided")
 cohensD(lssNumeric$essential6, mu=3.5)
 ```
-#column 7
+#column 7 mean, SD, t-test 
 ```{r}
 mean(lssNumeric$essential7, na.rm = TRUE)
 sd(lssNumeric$essential7, na.rm = TRUE)
 t.test(lssNumeric$essential7, mu= 3.5, alternative = "two.sided")
 cohensD(lssNumeric$essential7, mu=3.5)
 ```
-#column 8
+#column 8 mean, SD, t-test 
 ```{r}
 mean(lssNumeric$essential8, na.rm = TRUE)
 sd(lssNumeric$essential8, na.rm = TRUE)
 t.test(lssNumeric$essential8, mu= 3.5, alternative = "two.sided")
 cohensD(lssNumeric$essential8, mu=3.5)
 ```
-#column 9
+#column 9 mean, SD, t-test 
 ```{r}
 mean(lssNumeric$essential9, na.rm = TRUE)
 sd(lssNumeric$essential9, na.rm = TRUE)
 t.test(lssNumeric$essential9, mu= 3.5, alternative = "two.sided")
 cohensD(lssNumeric$essential9, mu=3.5)
 ```
-#column 10
+#column 10 mean, SD, t-test 
 ```{r}
 mean(lssNumeric$essential10RE, na.rm = TRUE)
 sd(lssNumeric$essential10RE, na.rm = TRUE)
 t.test(lssNumeric$essential10RE, mu= 3.5, alternative = "two.sided")
 cohensD(lssNumeric$essential10RE, mu=3.5)
 ```
-#column 11
+#column 11 mean, SD, t-test 
 ```{r}
 mean(lssNumeric$essential11, na.rm = TRUE)
 sd(lssNumeric$essential11, na.rm = TRUE)
 t.test(lssNumeric$essential11, mu= 3.5, alternative = "two.sided")
 cohensD(lssNumeric$essential11, mu=3.5)
 ```
-#column 12
+#column 12 mean, SD, t-test 
 ```{r}
 mean(lssNumeric$essential12RE, na.rm = TRUE)
 sd(lssNumeric$essential12RE, na.rm = TRUE)
 t.test(lssNumeric$essential12RE, mu= 3.5, alternative = "two.sided")
 cohensD(lssNumeric$essential12RE, mu=3.5)
 ```
-#column 13
+#column 13 mean, SD, t-test 
 ```{r}
 mean(lssNumeric$essential13, na.rm = TRUE)
 sd(lssNumeric$essential13, na.rm = TRUE)
 t.test(lssNumeric$essential13, mu= 3.5, alternative = "two.sided")
 cohensD(lssNumeric$essential13, mu=3.5)
 ```
-#column 14
+#column 14 mean, SD, t-test 
 ```{r}
 mean(lssNumeric$essential14, na.rm = TRUE)
 sd(lssNumeric$essential14, na.rm = TRUE)
 t.test(lssNumeric$essential14, mu= 3.5, alternative = "two.sided")
 cohensD(lssNumeric$essential14, mu=3.5)
 ```
-#column 15 
+#column 15 mean, SD, t-test 
 ```{r}
 mean(lssNumeric$essential15, na.rm = TRUE)
 sd(lssNumeric$essential15, na.rm = TRUE)
@@ -166,20 +170,95 @@ cohensD(lssNumeric$essential15, mu=3.5)
 #column 1 proportion agree
 ```{r}
 lssNumeric$essential1PA<- NA
-lssNumeric$essential1PA<-  ifelse(lssNumeric$essential1>=4, lssNumeric$essential1, "0")
-sum(lssNumeric$essential1, na.rm = TRUE)
+lssNumeric$essential1PA<-  ifelse(lssNumeric$essential1>=4, "Agree", "Do not agree")
+summary(as.factor(lssNumeric$essential1PA))
 ```
 
-```{}
-lssNumeric$essential1PA <-NA
-#trying to make a column of numbers to add together
-for(i in 1:nrow(lssNumeric)){
-  if(lssNumeric$essential1[i]==4|lssNumeric$essential1[i]==5|lssNumeric$essential1[i]==6){
-  lssNumeric$essential1PA[i]<- lssNumeric$essential1}
-  else{lssNumeric$essential1PA[i]<-0}
-}
+```{r}
+binom.test(54, 96, p=0.5)
 ```
-essential1PA<- ifelse(lssNumeric$essential1>=4, lssNumeric$essential1[i], "0")
-#could also make a true/false column and make a function based on that?
+
+```{r}
+kMeansData<- cbind.data.frame(lssNumeric$essential1, lssNumeric$essential2, lssNumeric$essential3, lssNumeric$essential4RE, lssNumeric$essential5RE, lssNumeric$essential6, lssNumeric$essential7, lssNumeric$essential8, lssNumeric$essential9, lssNumeric$essential10RE, lssNumeric$essential11, lssNumeric$essential12RE, lssNumeric$essential13, lssNumeric$essential14, lssNumeric$essential15)
+kMeansDataNAOmit<- na.omit(kMeansData)
+```
+
+```{r}
+kMeansDataScaled<- scale(kMeansDataNAOmit)
+head(kMeansDataScaled)
+```
+
+
+
+#########################################
+#DETERMINE HOW MANY CLUSTERS IS OPTIMAL
+#########################################
+
+#plot number of clusters vs. total within sum of squares
+
+```{r}
+fviz_nbclust(kMeansDataScaled, kmeans, method = "wss")
+```
+
+#calculate gap statistic based on number of clusters
+gap_stat <- clusGap(df,
+                    FUN = kmeans,
+                    nstart = 25,
+                    K.max = 10,
+                    B = 50)
+```{r}
+gap_stat<- clusGap(kMeansDataScaled, FUN=kmeans, nstart=2, K.max = 10, B=96)
+```
+
+#plot number of clusters vs. gap statistic
+fviz_gap_stat(gap_stat)
+```{r}
+fviz_gap_stat(gap_stat)
+```
+
+##########################################
+#PERFORM K-MEANS CLUSTERING WITH OPTIMAL K
+##########################################
+
+#make this example reproducible
+set.seed(1)
+```{r}
+set.seed(1)
+```
+
+#perform k-means clustering with k = 4 clusters
+km <- kmeans(df, centers = 2, nstart = 25)
+```{r}
+km<- kmeans(kMeansDataScaled, centers = 2, nstart = 25)
+```
+
+#view results
+km
+```{r}
+km
+```
+
+#plot results of final k-means model
+fviz_cluster(km, data = kMeansDataScaled)
+```{r}
+fviz_cluster(km, data = kMeansDataScaled)
+```
+
+#find mean of each cluster
+aggregate(USArrests, by=list(cluster=km$cluster), mean)
+```{r}
+aggregate(kMeansDataScaled, by=list(cluster=km$cluster), mean)
+```
+
+#add cluster assigment to original data
+final_data <- cbind(USArrests, cluster = km$cluster)
+```{r}
+final_data <- cbind(kMeansDataScaled, cluster = km$cluster)
+```
+
+#view final data
+head(final_data)
+```{r}
+head(final_data)
 ```
 

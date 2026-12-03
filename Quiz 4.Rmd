@@ -14,6 +14,7 @@ output: html_document
 library(ggplot2)
 library(viridis)
 library(palmerpenguins)
+library(modeest)
 ```
 
 Instructions: Fix the code below so that all code runs and you can knit your file. 
@@ -67,71 +68,75 @@ for(car in 1:nrow(mtcars)){
 
 7.create a facet wrap graph to generate a scatterplot of mpg and hp based on the number of cylinders a car has
 ```{r}
-(mtcars)
-ggplot(mtcars,aes(mpg,hp) + geom_point() + theme_minimal() + facet_wrap(gear) 
+data(mtcars)
+ggplot(mtcars,aes(mpg,hp))+geom_point()+theme_minimal()+facet_wrap(mtcars$cyl) 
 ```
 
 8.
-```
-ggplot(mtcars, aes(mpg, hp))+geom_bar()
+```{r}
+ggplot(mtcars, aes(mpg, hp))+geom_point()
 ```
 
 9. scenario: Change the column names of the sleep dataset.
 ```{r}
 data(sleep)
-colnames(sleep)[,1]<- "extra sleep"
+colnames(sleep)[1]<- "extra sleep"
 ```
 
 10. Create a bar graph seperated and fully colored in by gender
-
+#I think this is what they wanted for this one =)
 ```{r}
-ggplot(starwars, aes(eye_color, color=gender))+geom_bar()+theme(axis.text.x = element_text(angle = 90))+facet_wrap(gender)
+data("starwars")
+ggplot(starwars, aes(eye_color, fill=gender))+geom_bar()+theme(axis.text.x = element_text(angle = 90))+facet_wrap(~gender)
 ```
 
 11.
 ```{r}
-starwars %>% summary(meanMass = mean(mass), medianMass = median(Mass) modeMass = mode(mass)))
+starwars |> summary(meanMass <- mean(mass), medianMass <- median(Mass) modeMass <- mfv(mass))
 ```
 
 12.
 ```{r}
-```{r}
 ggplot(starwars, aes(x = height, y = mass, color = species)) +
   geom_point() +
-  scale_fill_viridis(discrete = TRUE, option = "floral," name = "species ")
+  scale_color_viridis(discrete = TRUE, option = "floral,", name = "species ")
 ```
 
 13. Create and save a function that divides all numbers in a column by 10. Test it on the starwars mass column.
 ```{r}
 divByTen<- function(number){number/10}
-starwars$mass<- divByTen
+divByTen(starwars$mass)
 ```
 
 14.
 ```{r}
-avgmass <- mean(starwars$mass)
+avgmass <- mean(starwars$mass, na.rm = TRUE)
 avgmass
 ```
 
 15.
+#Not exactly sure what they were going for here. Adding carat and changing fill to color seemed like it might be in the spirit of the original question.
 ```{r}
-ggplot(diamond, aes(price, fill= cut))+ geom_point()
+data(diamonds)
+ggplot(diamonds, aes(price, carat, color=cut))+ geom_point()
 
 ```
 
 16.
 ```{r}
-a1 <- Anova(cut ~ price x color, data = diamonds)
+a1 <- aov(cut ~ price * color, data = diamonds)
 summary(a1)
 ```
 
 17.
 ```{r}
+data("ChickWeight")
 ChickWeightWide <- ChickWeightLong |> pivot_wider(id_cols=c("Chick", "Diet"), names_to = "Time", values_to = "Weight", names_prefix = "Day")
 
 ```
 
 18.
 ```{r}
-billboard |> seperate(date.entered, into=c("year", "month", "day"), sep="_")
+data("billboard")
+billboard |> separate(date.entered, into=c("year", "month", "day"), sep="-")
 ```
