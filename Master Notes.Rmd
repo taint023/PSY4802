@@ -2253,7 +2253,7 @@ shinyApp(ui = ui, server = server)
 
 For this graph, we're going to use built in R data and allow users to choose what they'd like to graph. To do this, we'll use a dropdown list as the input. (for other inputs: https://shiny.rstudio.com/images/shiny-cheatsheet.pdf)
 
-Just like we did before, I'll show you what code we're adding to the ui side before we add it. 
+Just like we did before, I'll show you what code we're adding to the ui side before we add it. a
 
 We're going to use the diamonds dataset for this practice
 ```{r}

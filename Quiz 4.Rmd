@@ -15,6 +15,9 @@ library(ggplot2)
 library(viridis)
 library(palmerpenguins)
 library(modeest)
+library(dplyr)
+library(tidyr)
+library(car)
 ```
 
 Instructions: Fix the code below so that all code runs and you can knit your file. 
@@ -33,6 +36,7 @@ ggplot(penguins, aes(bill_depth_mm, bill_length_mm, color = sex))+geom_point(sha
 ```
 
 3.
+#names_from="genre" makes a little more sense
 ```{r}
 library(readr)
 spotifyDat <- read_csv("spotifyDat Fall26.csv")
@@ -91,8 +95,9 @@ ggplot(starwars, aes(eye_color, fill=gender))+geom_bar()+theme(axis.text.x = ele
 ```
 
 11.
+#summaryDiamondsTwo<- diamonds |>  group_by(color) |> summarise(meanCarat= mean(carat), sdCarat=sd(carat))
 ```{r}
-starwars |> summary(meanMass <- mean(mass), medianMass <- median(Mass) modeMass <- mfv(mass))
+starwars |> summarise(meanMass= mean(mass, na.rm=TRUE), medianMass= median(mass, na.rm=TRUE), modeMass= mfv(mass, na.rm=TRUE))
 ```
 
 12.
@@ -131,8 +136,7 @@ summary(a1)
 17.
 ```{r}
 data("ChickWeight")
-ChickWeightWide <- ChickWeightLong |> pivot_wider(id_cols=c("Chick", "Diet"), names_to = "Time", values_to = "Weight", names_prefix = "Day")
-
+ChickWeightWide <- ChickWeight |> pivot_wider(id_cols=c("Chick", "Diet"), names_from = "Time", values_from = "weight", names_prefix = "Day")
 ```
 
 18.
