@@ -1,0 +1,374 @@
+---
+title: "PSY4802 Final Project"
+author: "Ryan Taintor"
+date: "2026-12-03"
+output: html_document
+---
+#open libraries 
+```{r}
+library(readr)
+library(lsr)
+library(readr)
+library(factoextra)
+library(cluster)
+library(car)
+```
+
+```{r}
+DEC1lss <- read_csv("Learning+Styles+Survey_December+1,+2026_09.11.csv")
+```
+
+```{r}
+colnames(DEC1lss)
+```
+
+#renaming & labeling columns to reverse code
+```{r}
+colnames(DEC1lss)[5]<-"essential1"
+colnames(DEC1lss)[6]<-"essential2"
+colnames(DEC1lss)[7]<-"essential3"
+colnames(DEC1lss)[8]<-"essential4*"
+colnames(DEC1lss)[9]<-"essential5*"
+colnames(DEC1lss)[10]<-"essential6"
+colnames(DEC1lss)[11]<-"essential7"
+colnames(DEC1lss)[12]<-"essential8"
+colnames(DEC1lss)[13]<-"essential9"
+colnames(DEC1lss)[14]<-"essential10*"
+colnames(DEC1lss)[15]<-"essential11"
+colnames(DEC1lss)[16]<-"essential12*"
+colnames(DEC1lss)[17]<-"essential13"
+colnames(DEC1lss)[18]<-"essential14"
+colnames(DEC1lss)[19]<-"essential15"
+```
+
+#reverse coding column 4
+```{r}
+DEC1lss$essential4RE <- recode(DEC1lss$`essential4*`, recodes="1=6; 2=5;3=4; 4=3; 5=2; 6=1")
+```
+
+#reverse coding column 5
+```{r}
+DEC1lss$essential5RE <- recode(DEC1lss$`essential5*`, recodes="1=6; 2=5;3=4; 4=3; 5=2; 6=1")
+```
+
+#reverse coding column 10
+```{r}
+DEC1lss$essential10RE <- recode(DEC1lss$`essential10*`, recodes="1=6; 2=5;3=4; 4=3; 5=2; 6=1")
+```
+
+#reverse coding column 12
+```{r}
+DEC1lss$essential12RE <- recode(DEC1lss$`essential12*`, recodes="1=6; 2=5;3=4; 4=3; 5=2; 6=1")
+```
+
+#essential 1 mean, SD, t-test = SIGNIFICANT
+```{r}
+mean(DEC1lss$essential1, na.rm = TRUE)
+sd(DEC1lss$essential1, na.rm = TRUE)
+t.test(DEC1lss$essential1, mu= 3.5, alternative = "two.sided")
+cohensD(DEC1lss$essential1, mu=3.5)
+```
+#essential 2 mean, SD, t-test = NOT SIGNIFICANT
+```{r}
+mean(DEC1lss$essential2, na.rm = TRUE)
+sd(DEC1lss$essential2, na.rm = TRUE)
+t.test(DEC1lss$essential2, mu= 3.5, alternative = "two.sided")
+cohensD(DEC1lss$essential2, mu=3.5)
+```
+#essential 3 mean, SD, t-test = SIGNIFICANT
+```{r}
+mean(DEC1lss$essential3, na.rm = TRUE)
+sd(DEC1lss$essential3, na.rm = TRUE)
+t.test(DEC1lss$essential3, mu= 3.5, alternative = "two.sided")
+cohensD(DEC1lss$essential3, mu=3.5)
+```
+#essential 4 mean, SD, t-test = SIGNIFICANT
+```{r}
+mean(DEC1lss$essential4RE, na.rm = TRUE)
+sd(DEC1lss$essential4RE, na.rm = TRUE)
+t.test(DEC1lss$essential4RE, mu= 3.5, alternative = "two.sided")
+cohensD(DEC1lss$essential4RE, mu=3.5)
+```
+#essential 5 mean, SD, t-test = SIGNIFICANT
+```{r}
+mean(DEC1lss$essential5RE, na.rm = TRUE)
+sd(DEC1lss$essential5RE, na.rm = TRUE)
+t.test(DEC1lss$essential5RE, mu= 3.5, alternative = "two.sided")
+cohensD(DEC1lss$essential5RE, mu=3.5)
+```
+#essential 6 mean, SD, t-test = SIGNIFICANT
+```{r}
+mean(DEC1lss$essential6, na.rm = TRUE)
+sd(DEC1lss$essential6, na.rm = TRUE)
+t.test(DEC1lss$essential6, mu= 3.5, alternative = "two.sided")
+cohensD(DEC1lss$essential6, mu=3.5)
+```
+#essential 7 mean, SD, t-test = SIGNIFICANT
+```{r}
+mean(DEC1lss$essential7, na.rm = TRUE)
+sd(DEC1lss$essential7, na.rm = TRUE)
+t.test(DEC1lss$essential7, mu= 3.5, alternative = "two.sided")
+cohensD(DEC1lss$essential7, mu=3.5)
+```
+#essential 8 mean, SD, t-test = SIGNIFICANT
+```{r}
+mean(DEC1lss$essential8, na.rm = TRUE)
+sd(DEC1lss$essential8, na.rm = TRUE)
+t.test(DEC1lss$essential8, mu= 3.5, alternative = "two.sided")
+cohensD(DEC1lss$essential8, mu=3.5)
+```
+#essential 9 mean, SD, t-test = NOT SIGNIFICANT
+```{r}
+mean(DEC1lss$essential9, na.rm = TRUE)
+sd(DEC1lss$essential9, na.rm = TRUE)
+t.test(DEC1lss$essential9, mu= 3.5, alternative = "two.sided")
+cohensD(DEC1lss$essential9, mu=3.5)
+```
+#essential 10 mean, SD, t-test = SIGNIFICANT
+```{r}
+mean(DEC1lss$essential10RE, na.rm = TRUE)
+sd(DEC1lss$essential10RE, na.rm = TRUE)
+t.test(DEC1lss$essential10RE, mu= 3.5, alternative = "two.sided")
+cohensD(DEC1lss$essential10RE, mu=3.5)
+```
+#essential 11 mean, SD, t-test = SIGNIFICANT
+```{r}
+mean(DEC1lss$essential11, na.rm = TRUE)
+sd(DEC1lss$essential11, na.rm = TRUE)
+t.test(DEC1lss$essential11, mu= 3.5, alternative = "two.sided")
+cohensD(DEC1lss$essential11, mu=3.5)
+```
+#essential 12 mean, SD, t-test = SIGNIFICANT
+```{r}
+mean(DEC1lss$essential12RE, na.rm = TRUE)
+sd(DEC1lss$essential12RE, na.rm = TRUE)
+t.test(DEC1lss$essential12RE, mu= 3.5, alternative = "two.sided")
+cohensD(DEC1lss$essential12RE, mu=3.5)
+```
+#essential 13 mean, SD, t-test = SIGNIFICANT
+```{r}
+mean(DEC1lss$essential13, na.rm = TRUE)
+sd(DEC1lss$essential13, na.rm = TRUE)
+t.test(DEC1lss$essential13, mu= 3.5, alternative = "two.sided")
+cohensD(DEC1lss$essential13, mu=3.5)
+```
+#essential 14 mean, SD, t-test = SIGNIFICANT
+```{r}
+mean(DEC1lss$essential14, na.rm = TRUE)
+sd(DEC1lss$essential14, na.rm = TRUE)
+t.test(DEC1lss$essential14, mu= 3.5, alternative = "two.sided")
+cohensD(DEC1lss$essential14, mu=3.5)
+```
+#essential 15 mean, SD, t-test = SIGNIFICANT
+```{r}
+mean(DEC1lss$essential15, na.rm = TRUE)
+sd(DEC1lss$essential15, na.rm = TRUE)
+t.test(DEC1lss$essential15, mu= 3.5, alternative = "two.sided")
+cohensD(DEC1lss$essential15, mu=3.5)
+```
+#essential 1 proportion agree & binomial test = NOT SIGNIFICANT
+```{r}
+DEC1lss$essential1PA<- NA
+DEC1lss$essential1PA<-  ifelse(DEC1lss$essential1>=4, "Agree", "Do not agree")
+summary(as.factor(DEC1lss$essential1PA))
+```
+```{r}
+binom.test(56, 98, p=0.5)
+```
+#essential 2 proportion agree & binomial test = SIGNIFICANT
+```{r}
+DEC1lss$essential2PA<- NA
+DEC1lss$essential2PA<-  ifelse(DEC1lss$essential2>=4, "Agree", "Do not agree")
+summary(as.factor(DEC1lss$essential2PA))
+```
+```{r}
+binom.test(30, 98, p=0.5)
+```
+#essential 3 proportion agree & binomial test = SIGNIFICANT
+```{r}
+DEC1lss$essential3PA<- NA
+DEC1lss$essential3PA<-  ifelse(DEC1lss$essential3>=4, "Agree", "Do not agree")
+summary(as.factor(DEC1lss$essential3PA))
+```
+```{r}
+binom.test(80, 98, p=0.5)
+```
+#essential 4 proportion agree & binomial test = SIGNIFICANT
+```{r}
+DEC1lss$essential4PA<- NA
+DEC1lss$essential4PA<-  ifelse(DEC1lss$essential4RE>=4, "Agree", "Do not agree")
+summary(as.factor(DEC1lss$essential4PA))
+```
+```{r}
+binom.test(35, 98, p=0.5)
+```
+#essential 5 proportion agree & binomial test = SIGNIFICANT
+```{r}
+DEC1lss$essential5PA<- NA
+DEC1lss$essential5PA<-  ifelse(DEC1lss$essential5RE>=4, "Agree", "Do not agree")
+summary(as.factor(DEC1lss$essential5PA))
+```
+```{r}
+binom.test(18, 98, p=0.5)
+```
+#essential 6 proportion agree & binomial test = SIGNIFICANT
+```{r}
+DEC1lss$essential6PA<- NA
+DEC1lss$essential6PA<-  ifelse(DEC1lss$essential6>=4, "Agree", "Do not agree")
+summary(as.factor(DEC1lss$essential6PA))
+```
+```{r}
+binom.test(38, 98, p=0.5)
+```
+#essential 7 proportion agree & binomial test = SIGNIFICANT
+```{r}
+DEC1lss$essential7PA<- NA
+DEC1lss$essential7PA<-  ifelse(DEC1lss$essential7>=4, "Agree", "Do not agree")
+summary(as.factor(DEC1lss$essential7PA))
+```
+```{r}
+binom.test(73, 98, p=0.5)
+```
+#essential 8 proportion agree & binomial test = NOT SIGNIFICANT
+```{r}
+DEC1lss$essential8PA<- NA
+DEC1lss$essential8PA<-  ifelse(DEC1lss$essential8>=4, "Agree", "Do not agree")
+summary(as.factor(DEC1lss$essential8PA))
+```
+```{r}
+binom.test(52, 98, p=0.5)
+```
+#essential 9 proportion agree & binomial test = NOT SIGNIFICANT
+```{r}
+DEC1lss$essential9PA<- NA
+DEC1lss$essential9PA<-  ifelse(DEC1lss$essential9>=4, "Agree", "Do not agree")
+summary(as.factor(DEC1lss$essential9PA))
+```
+```{r}
+binom.test(46, 98, p=0.5)
+```
+#essential 10 proportion agree & binomial test = SIGNIFICANT
+```{r}
+DEC1lss$essential10PA<- NA
+DEC1lss$essential10PA<-  ifelse(DEC1lss$essential10RE>=4, "Agree", "Do not agree")
+summary(as.factor(DEC1lss$essential10PA))
+```
+```{r}
+binom.test(98, 98, p=0.5)
+```
+#essential 11 proportion agree & binomial test = SIGNIFICANT
+```{r}
+DEC1lss$essential11PA<- NA
+DEC1lss$essential11PA<-  ifelse(DEC1lss$essential11>=4, "Agree", "Do not agree")
+summary(as.factor(DEC1lss$essential11PA))
+```
+```{r}
+binom.test(53, 98, p=0.5)
+```
+#essential 12 proportion agree & binomial test = SIGNIFICANT
+```{r}
+DEC1lss$essential12PA<- NA
+DEC1lss$essential12PA<-  ifelse(DEC1lss$essential12RE>=4, "Agree", "Do not agree")
+summary(as.factor(DEC1lss$essential12PA))
+```
+```{r}
+binom.test(8, 98, p=0.5)
+```
+#essential 13 proportion agree & binomial test = SIGNIFICANT
+```{r}
+DEC1lss$essential13PA<- NA
+DEC1lss$essential13PA<-  ifelse(DEC1lss$essential13>=4, "Agree", "Do not agree")
+summary(as.factor(DEC1lss$essential13PA))
+```
+```{r}
+binom.test(71, 98, p=0.5)
+```
+#essential 14 proportion agree & binomial test = SIGNIFICANT
+```{r}
+DEC1lss$essential14PA<- NA
+DEC1lss$essential14PA<-  ifelse(DEC1lss$essential14>=4, "Agree", "Do not agree")
+summary(as.factor(DEC1lss$essential14PA))
+```
+```{r}
+binom.test(81, 98, p=0.5)
+```
+#essential 15 proportion agree & binomial test = SIGNIFICANT
+```{r}
+DEC1lss$essential15PA<- NA
+DEC1lss$essential15PA<-  ifelse(DEC1lss$essential15>=4, "Agree", "Do not agree")
+summary(as.factor(DEC1lss$essential15PA))
+```
+```{r}
+binom.test(84, 98, p=0.5)
+```
+
+#making a dataframe for k-means cluster analysis
+```{r}
+kMeansData<- cbind.data.frame(DEC1lss$essential1, DEC1lss$essential2, DEC1lss$essential3, DEC1lss$essential4RE, DEC1lss$essential5RE, DEC1lss$essential6, DEC1lss$essential7, DEC1lss$essential8, DEC1lss$essential9, DEC1lss$essential10RE, DEC1lss$essential11, DEC1lss$essential12RE, DEC1lss$essential13, DEC1lss$essential14, DEC1lss$essential15)
+kMeansDataNAOmit<- na.omit(kMeansData)
+```
+
+#scaling data for k-means cluster analysis
+```{r}
+kMeansDataScaled<- scale(kMeansDataNAOmit)
+head(kMeansDataScaled)
+```
+#DETERMINE HOW MANY CLUSTERS IS OPTIMAL
+
+#plot number of clusters vs. total within sum of squares
+```{r}
+fviz_nbclust(kMeansDataScaled, kmeans, method = "wss")
+```
+
+#calculate gap statistic based on number of clusters
+```{r}
+gap_stat<- clusGap(kMeansDataScaled, FUN=kmeans, nstart=2, K.max = 10, B=96)
+```
+
+#plot number of clusters vs. gap statistic
+```{r}
+fviz_gap_stat(gap_stat)
+```
+
+#PERFORM K-MEANS CLUSTERING WITH OPTIMAL K
+
+#make this example reproducible
+```{r}
+set.seed(1)
+```
+
+#perform k-means clustering with k = 4 clusters
+```{r}
+km<- kmeans(kMeansDataScaled, centers = 2, nstart = 25)
+```
+
+#view results
+```{r}
+km
+```
+
+#plot results of final k-means model
+```{r}
+fviz_cluster(km, data = kMeansDataScaled)
+```
+
+#find mean of each cluster
+```{r}
+aggregate(kMeansDataScaled, by=list(cluster=km$cluster), mean)
+```
+#add cluster assigment to original data
+```{r}
+final_data <- cbind(DEC1lss, cluster = km$cluster)
+```
+
+#view final data
+```{r}
+head(final_data)
+```
+
+#essential 1 ANOVA
+```{r}
+aov1<- aov(essential1~cluster, data = final_data)
+summary(aov1)
+```
+
