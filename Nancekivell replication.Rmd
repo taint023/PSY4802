@@ -167,22 +167,148 @@ sd(lssNumeric$essential15, na.rm = TRUE)
 t.test(lssNumeric$essential15, mu= 3.5, alternative = "two.sided")
 cohensD(lssNumeric$essential15, mu=3.5)
 ```
-#column 1 proportion agree
+#essential #1 proportion agree & binomial test = NOT SIGNIFICANT
 ```{r}
 lssNumeric$essential1PA<- NA
 lssNumeric$essential1PA<-  ifelse(lssNumeric$essential1>=4, "Agree", "Do not agree")
 summary(as.factor(lssNumeric$essential1PA))
 ```
-
 ```{r}
 binom.test(54, 96, p=0.5)
 ```
-
+#essential #2 proportion agree & binomial test = SIGNIFICANT
+```{r}
+lssNumeric$essential2PA<- NA
+lssNumeric$essential2PA<-  ifelse(lssNumeric$essential2>=4, "Agree", "Do not agree")
+summary(as.factor(lssNumeric$essential2PA))
+```
+```{r}
+binom.test(28, 96, p=0.5)
+```
+#essential #3 proportion agree & binomial test = SIGNIFICANT
+```{r}
+lssNumeric$essential3PA<- NA
+lssNumeric$essential3PA<-  ifelse(lssNumeric$essential3>=4, "Agree", "Do not agree")
+summary(as.factor(lssNumeric$essential3PA))
+```
+```{r}
+binom.test(78, 96, p=0.5)
+```
+#essential #4 proportion agree & binomial test = SIGNFICANT
+```{r}
+lssNumeric$essential4PA<- NA
+lssNumeric$essential4PA<-  ifelse(lssNumeric$essential4RE>=4, "Agree", "Do not agree")
+summary(as.factor(lssNumeric$essential4PA))
+```
+```{r}
+binom.test(34, 96, p=0.5)
+```
+#essential #5 proportion agree & binomial test = SIGNFICANT
+```{r}
+lssNumeric$essential5PA<- NA
+lssNumeric$essential5PA<-  ifelse(lssNumeric$essential5RE>=4, "Agree", "Do not agree")
+summary(as.factor(lssNumeric$essential5PA))
+```
+```{r}
+binom.test(18, 96, p=0.5)
+```
+#essential #6 proportion agree & binomial test = SIGNFICANT
+```{r}
+lssNumeric$essential6PA<- NA
+lssNumeric$essential6PA<-  ifelse(lssNumeric$essential6>=4, "Agree", "Do not agree")
+summary(as.factor(lssNumeric$essential6PA))
+```
+```{r}
+binom.test(37, 96, p=0.5)
+```
+#essential #7 proportion agree & binomial test = SIGNFICANT
+```{r}
+lssNumeric$essential7PA<- NA
+lssNumeric$essential7PA<-  ifelse(lssNumeric$essential7>=4, "Agree", "Do not agree")
+summary(as.factor(lssNumeric$essential7PA))
+```
+```{r}
+binom.test(71, 96, p=0.5)
+```
+#essential #8 proportion agree & binomial test = NOT SIGNFICANT
+```{r}
+lssNumeric$essential8PA<- NA
+lssNumeric$essential8PA<-  ifelse(lssNumeric$essential8>=4, "Agree", "Do not agree")
+summary(as.factor(lssNumeric$essential8PA))
+```
+```{r}
+binom.test(51, 96, p=0.5)
+```
+#essential #9 proportion agree & binomial test = SIGNFICANT
+```{r}
+lssNumeric$essential9PA<- NA
+lssNumeric$essential9PA<-  ifelse(lssNumeric$essential9>=4, "Agree", "Do not agree")
+summary(as.factor(lssNumeric$essential9PA))
+```
+```{r}
+binom.test(44, 96, p=0.5)
+```
+#essential #10 proportion agree & binomial test = SIGNFICANT
+```{r}
+lssNumeric$essential10PA<- NA
+lssNumeric$essential10PA<-  ifelse(lssNumeric$essential10RE>=4, "Agree", "Do not agree")
+summary(as.factor(lssNumeric$essential10PA))
+```
+```{r}
+binom.test(0, 96, p=0.5)
+```
+#essential #11 proportion agree & binomial test = NOT SIGNFICANT
+```{r}
+lssNumeric$essential11PA<- NA
+lssNumeric$essential11PA<-  ifelse(lssNumeric$essential11>=4, "Agree", "Do not agree")
+summary(as.factor(lssNumeric$essential11PA))
+```
+```{r}
+binom.test(51, 96, p=0.5)
+```
+#essential #12 proportion agree & binomial test = SIGNFICANT
+```{r}
+lssNumeric$essential12PA<- NA
+lssNumeric$essential12PA<-  ifelse(lssNumeric$essential12RE>=4, "Agree", "Do not agree")
+summary(as.factor(lssNumeric$essential12PA))
+```
+```{r}
+binom.test(8, 96, p=0.5)
+```
+#essential #13 proportion agree & binomial test = SIGNFICANT
+```{r}
+lssNumeric$essential13PA<- NA
+lssNumeric$essential13PA<-  ifelse(lssNumeric$essential13>=4, "Agree", "Do not agree")
+summary(as.factor(lssNumeric$essential13PA))
+```
+```{r}
+binom.test(69, 96, p=0.5)
+```
+#essential #14 proportion agree & binomial test = SIGNFICANT
+```{r}
+lssNumeric$essential14PA<- NA
+lssNumeric$essential14PA<-  ifelse(lssNumeric$essential14>=4, "Agree", "Do not agree")
+summary(as.factor(lssNumeric$essential14PA))
+```
+```{r}
+binom.test(79, 96, p=0.5)
+```
+#essential #15 proportion agree & binomial test = SIGNFICANT
+```{r}
+lssNumeric$essential15PA<- NA
+lssNumeric$essential15PA<-  ifelse(lssNumeric$essential15>=4, "Agree", "Do not agree")
+summary(as.factor(lssNumeric$essential15PA))
+```
+```{r}
+binom.test(82, 96, p=0.5)
+```
+#making a dataframe for k-means cluster analysis
 ```{r}
 kMeansData<- cbind.data.frame(lssNumeric$essential1, lssNumeric$essential2, lssNumeric$essential3, lssNumeric$essential4RE, lssNumeric$essential5RE, lssNumeric$essential6, lssNumeric$essential7, lssNumeric$essential8, lssNumeric$essential9, lssNumeric$essential10RE, lssNumeric$essential11, lssNumeric$essential12RE, lssNumeric$essential13, lssNumeric$essential14, lssNumeric$essential15)
 kMeansDataNAOmit<- na.omit(kMeansData)
 ```
 
+#scaling data for k-means cluster analysis
 ```{r}
 kMeansDataScaled<- scale(kMeansDataNAOmit)
 head(kMeansDataScaled)
@@ -195,23 +321,16 @@ head(kMeansDataScaled)
 #########################################
 
 #plot number of clusters vs. total within sum of squares
-
 ```{r}
 fviz_nbclust(kMeansDataScaled, kmeans, method = "wss")
 ```
 
 #calculate gap statistic based on number of clusters
-gap_stat <- clusGap(df,
-                    FUN = kmeans,
-                    nstart = 25,
-                    K.max = 10,
-                    B = 50)
 ```{r}
 gap_stat<- clusGap(kMeansDataScaled, FUN=kmeans, nstart=2, K.max = 10, B=96)
 ```
 
 #plot number of clusters vs. gap statistic
-fviz_gap_stat(gap_stat)
 ```{r}
 fviz_gap_stat(gap_stat)
 ```
@@ -221,43 +340,36 @@ fviz_gap_stat(gap_stat)
 ##########################################
 
 #make this example reproducible
-set.seed(1)
 ```{r}
 set.seed(1)
 ```
 
 #perform k-means clustering with k = 4 clusters
-km <- kmeans(df, centers = 2, nstart = 25)
 ```{r}
 km<- kmeans(kMeansDataScaled, centers = 2, nstart = 25)
 ```
 
 #view results
-km
 ```{r}
 km
 ```
 
 #plot results of final k-means model
-fviz_cluster(km, data = kMeansDataScaled)
 ```{r}
 fviz_cluster(km, data = kMeansDataScaled)
 ```
 
 #find mean of each cluster
-aggregate(USArrests, by=list(cluster=km$cluster), mean)
 ```{r}
 aggregate(kMeansDataScaled, by=list(cluster=km$cluster), mean)
 ```
 
 #add cluster assigment to original data
-final_data <- cbind(USArrests, cluster = km$cluster)
 ```{r}
 final_data <- cbind(kMeansDataScaled, cluster = km$cluster)
 ```
 
 #view final data
-head(final_data)
 ```{r}
 head(final_data)
 ```

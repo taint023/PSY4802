@@ -4,12 +4,6 @@ author: "Ryan Taintor"
 date: "2026-11-05"
 output: html_document
 ---
----
-title: "Advanced ggplot"
-author: "Amanda Mae Woodward"
-date: "2026-11-03"
-output: html_document
----
 
 For today's learning outcomes, we'll cover:
 - plotting an interaction 

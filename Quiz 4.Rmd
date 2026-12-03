@@ -115,7 +115,7 @@ avgmass
 ```
 
 15.
-#Not exactly sure what they were going for here. Adding carat and changing fill to color seemed like it might be in the spirit of the original question.
+#Not exactly sure what they were going for here. Adding carat and changing fill to color seemed like it might be in the spirit of the original code.
 ```{r}
 data(diamonds)
 ggplot(diamonds, aes(price, carat, color=cut))+ geom_point()
