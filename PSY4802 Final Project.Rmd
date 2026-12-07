@@ -366,9 +366,79 @@ final_data <- cbind(DEC1lss, cluster = km$cluster)
 head(final_data)
 ```
 
-#essential 1 ANOVA
+#MANOVA
+```{r}
+fit <- manova(cbind(essential1, essential2, essential3, essential4RE, essential5RE, essential6, essential7, essential8, essential9, essential10RE, essential11, essential12RE, essential13, essential14, essential15) ~ cluster, data = final_data)
+summary(fit)
+```
+#essential 1 ANOVA = SIGNIFICANT
 ```{r}
 aov1<- aov(essential1~cluster, data = final_data)
 summary(aov1)
+```
+#essential 2 ANOVA = SIGNIFICANT
+```{r}
+aov2<- aov(essential2~cluster, data = final_data)
+summary(aov2)
+```
+#essential 3 ANOVA = SIGNIFICANT 
+```{r}
+aov3<- aov(essential3~cluster, data = final_data)
+summary(aov3)
+```
+#essential 4 ANOVA = SIGNIFICANT
+```{r}
+aov4<- aov(essential4RE~cluster, data = final_data)
+summary(aov4)
+```
+#essential 5 ANOVA = NOT SIGNIFICANT
+```{r}
+aov5<- aov(essential5RE~cluster, data = final_data)
+summary(aov5)
+```
+#essential 6 ANOVA = SIGNIFICANT 
+```{r}
+aov6<- aov(essential6~cluster, data = final_data)
+summary(aov6)
+```
+#essential 7 ANOVA = SIGNIFICANT 
+```{r}
+aov7<- aov(essential7~cluster, data = final_data)
+summary(aov7)
+```
+#essential 9 ANOVA = SIGNIFICANT 
+```{r}
+aov9<- aov(essential9~cluster, data = final_data)
+summary(aov9)
+```
+#essential 10 ANOVA = NOT SIGNIFICANT 
+```{r}
+aov10<- aov(essential10RE~cluster, data = final_data)
+summary(aov10)
+```
+#essential 11 ANOVA = SIGNIFICANT 
+```{r}
+aov11<- aov(essential11~cluster, data = final_data)
+summary(aov11)
+```
+#essential 12 ANOVA = NOT SIGNIFICANT 
+```{r}
+aov12<- aov(essential12RE~cluster, data = final_data)
+summary(aov12)
+```
+#essential 13 ANOVA = SIGNIFICANT 
+```{r}
+aov13<- aov(essential13~cluster, data = final_data)
+summary(aov13)
+```
+#essential 14 ANOVA = SIGNIFICANT 
+```{r}
+aov14<- aov(essential14~cluster, data = final_data)
+summary(aov14)
+```
+#essential 15 ANOVA = SIGNIFICANT 
+```{r}
+aov15<- aov(essential15~cluster, data = final_data)
+summary(aov15)
 ```
 
