@@ -2,7 +2,9 @@
 title: "Quiz 4"
 author: "Ryan Taintor"
 date: "2026-11-30"
-output: html_document
+output:
+  word_document: default
+  html_document: default
 ---
 ---
 title: "Quiz 4"
@@ -36,7 +38,7 @@ ggplot(penguins, aes(bill_depth_mm, bill_length_mm, color = sex))+geom_point(sha
 ```
 
 3.
-#names_from="genre" makes a little more sense
+#names_from="genre" makes a little more sense...
 ```{r}
 library(readr)
 spotifyDat <- read_csv("spotifyDat Fall26.csv")
@@ -129,8 +131,7 @@ ggplot(diamonds, aes(price, carat, color=cut))+ geom_point()
 
 16.
 ```{r}
-a1 <- aov(cut ~ price * color, data = diamonds)
-summary(a1)
+#I was unable to figure this one out =(
 ```
 
 17.

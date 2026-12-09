@@ -2599,7 +2599,7 @@ Anova(lm1)
 ```{r}
 Anova(lm3)
 a2<- aov(creditLoad~sleepQuality * stressLevel, data=smhSurvey)
-summary(a2)
+summary(a2)s
 ```
  
 #### Regression and ANOVA practice

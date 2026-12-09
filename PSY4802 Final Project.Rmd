@@ -2,7 +2,9 @@
 title: "PSY4802 Final Project"
 author: "Ryan Taintor"
 date: "2026-12-03"
-output: html_document
+output:
+  word_document: default
+  html_document: default
 ---
 #open libraries 
 ```{r}
@@ -43,126 +45,134 @@ colnames(DEC1lss)[19]<-"essential15"
 
 #reverse coding column 4
 ```{r}
-DEC1lss$essential4RE <- recode(DEC1lss$`essential4*`, recodes="1=6; 2=5;3=4; 4=3; 5=2; 6=1")
+DEC1lss$essential4RE <- car:: recode(DEC1lss$`essential4*`, recodes = "'1'=6; '2'=5; '3'=4; '4'=3;'5'=2; '6'=1")
 ```
 
 #reverse coding column 5
 ```{r}
-DEC1lss$essential5RE <- recode(DEC1lss$`essential5*`, recodes="1=6; 2=5;3=4; 4=3; 5=2; 6=1")
+DEC1lss$essential5RE <- car:: recode(DEC1lss$`essential5*`, recodes = "'1'=6; '2'=5; '3'=4; '4'=3;'5'=2; '6'=1")
 ```
 
 #reverse coding column 10
 ```{r}
-DEC1lss$essential10RE <- recode(DEC1lss$`essential10*`, recodes="1=6; 2=5;3=4; 4=3; 5=2; 6=1")
+DEC1lss$essential10RE <- car:: recode(DEC1lss$`essential10*`, recodes = "'1'=6; '2'=5; '3'=4; '4'=3;'5'=2; '6'=1")
 ```
 
 #reverse coding column 12
 ```{r}
-DEC1lss$essential12RE <- recode(DEC1lss$`essential12*`, recodes="1=6; 2=5;3=4; 4=3; 5=2; 6=1")
+DEC1lss$essential12RE <- car:: recode(DEC1lss$`essential12*` , recodes = "'1'=6; '2'=5; '3'=4; '4'=3;'5'=2; '6'=1")
 ```
 
-#essential 1 mean, SD, t-test = SIGNIFICANT
+#create overall essential score
 ```{r}
-mean(DEC1lss$essential1, na.rm = TRUE)
-sd(DEC1lss$essential1, na.rm = TRUE)
+DEC1lss$essentialScore<-NA
+DEC1lss$essentialScore<- as.numeric(DEC1lss$essentialScore)
+
+DEC1lss$essentialScore<-(DEC1lss$essential1+ DEC1lss$essential2+ DEC1lss$essential3+ DEC1lss$essential4RE+ DEC1lss$essential5RE+ DEC1lss$essential6+ DEC1lss$essential7+ DEC1lss$essential8+ DEC1lss$essential9+ DEC1lss$essential10RE+ DEC1lss$essential11+ DEC1lss$essential12RE+ DEC1lss$essential13+ DEC1lss$essential14+ DEC1lss$essential15)/15
+```
+
+#essential 1 mean, SD, t-test = NOT SIGNIFICANT
+```{r}
+mean(DEC1lss$essential1)
+sd(DEC1lss$essential1)
 t.test(DEC1lss$essential1, mu= 3.5, alternative = "two.sided")
 cohensD(DEC1lss$essential1, mu=3.5)
 ```
-#essential 2 mean, SD, t-test = NOT SIGNIFICANT
+#essential 2 mean, SD, t-test = SIGNIFICANT
 ```{r}
-mean(DEC1lss$essential2, na.rm = TRUE)
-sd(DEC1lss$essential2, na.rm = TRUE)
+mean(DEC1lss$essential2)
+sd(DEC1lss$essential2)
 t.test(DEC1lss$essential2, mu= 3.5, alternative = "two.sided")
 cohensD(DEC1lss$essential2, mu=3.5)
 ```
 #essential 3 mean, SD, t-test = SIGNIFICANT
 ```{r}
-mean(DEC1lss$essential3, na.rm = TRUE)
-sd(DEC1lss$essential3, na.rm = TRUE)
+mean(DEC1lss$essential3)
+sd(DEC1lss$essential3)
 t.test(DEC1lss$essential3, mu= 3.5, alternative = "two.sided")
 cohensD(DEC1lss$essential3, mu=3.5)
 ```
 #essential 4 mean, SD, t-test = SIGNIFICANT
 ```{r}
-mean(DEC1lss$essential4RE, na.rm = TRUE)
-sd(DEC1lss$essential4RE, na.rm = TRUE)
+mean(DEC1lss$essential4RE)
+sd(DEC1lss$essential4RE)
 t.test(DEC1lss$essential4RE, mu= 3.5, alternative = "two.sided")
 cohensD(DEC1lss$essential4RE, mu=3.5)
 ```
 #essential 5 mean, SD, t-test = SIGNIFICANT
 ```{r}
-mean(DEC1lss$essential5RE, na.rm = TRUE)
-sd(DEC1lss$essential5RE, na.rm = TRUE)
+mean(DEC1lss$essential5RE)
+sd(DEC1lss$essential5RE)
 t.test(DEC1lss$essential5RE, mu= 3.5, alternative = "two.sided")
 cohensD(DEC1lss$essential5RE, mu=3.5)
 ```
 #essential 6 mean, SD, t-test = SIGNIFICANT
 ```{r}
-mean(DEC1lss$essential6, na.rm = TRUE)
-sd(DEC1lss$essential6, na.rm = TRUE)
+mean(DEC1lss$essential6)
+sd(DEC1lss$essential6)
 t.test(DEC1lss$essential6, mu= 3.5, alternative = "two.sided")
 cohensD(DEC1lss$essential6, mu=3.5)
 ```
 #essential 7 mean, SD, t-test = SIGNIFICANT
 ```{r}
-mean(DEC1lss$essential7, na.rm = TRUE)
-sd(DEC1lss$essential7, na.rm = TRUE)
+mean(DEC1lss$essential7)
+sd(DEC1lss$essential7)
 t.test(DEC1lss$essential7, mu= 3.5, alternative = "two.sided")
 cohensD(DEC1lss$essential7, mu=3.5)
 ```
-#essential 8 mean, SD, t-test = SIGNIFICANT
+#essential 8 mean, SD, t-test = NOT SIGNIFICANT
 ```{r}
-mean(DEC1lss$essential8, na.rm = TRUE)
-sd(DEC1lss$essential8, na.rm = TRUE)
+mean(DEC1lss$essential8)
+sd(DEC1lss$essential8)
 t.test(DEC1lss$essential8, mu= 3.5, alternative = "two.sided")
 cohensD(DEC1lss$essential8, mu=3.5)
 ```
-#essential 9 mean, SD, t-test = NOT SIGNIFICANT
+#essential 9 mean, SD, t-test = SIGNIFICANT
 ```{r}
-mean(DEC1lss$essential9, na.rm = TRUE)
-sd(DEC1lss$essential9, na.rm = TRUE)
+mean(DEC1lss$essential9)
+sd(DEC1lss$essential9)
 t.test(DEC1lss$essential9, mu= 3.5, alternative = "two.sided")
 cohensD(DEC1lss$essential9, mu=3.5)
 ```
 #essential 10 mean, SD, t-test = SIGNIFICANT
 ```{r}
-mean(DEC1lss$essential10RE, na.rm = TRUE)
-sd(DEC1lss$essential10RE, na.rm = TRUE)
+mean(DEC1lss$essential10RE)
+sd(DEC1lss$essential10RE)
 t.test(DEC1lss$essential10RE, mu= 3.5, alternative = "two.sided")
 cohensD(DEC1lss$essential10RE, mu=3.5)
 ```
-#essential 11 mean, SD, t-test = SIGNIFICANT
+#essential 11 mean, SD, t-test = NOT SIGNIFICANT
 ```{r}
-mean(DEC1lss$essential11, na.rm = TRUE)
-sd(DEC1lss$essential11, na.rm = TRUE)
+mean(DEC1lss$essential11)
+sd(DEC1lss$essential11)
 t.test(DEC1lss$essential11, mu= 3.5, alternative = "two.sided")
 cohensD(DEC1lss$essential11, mu=3.5)
 ```
 #essential 12 mean, SD, t-test = SIGNIFICANT
 ```{r}
-mean(DEC1lss$essential12RE, na.rm = TRUE)
-sd(DEC1lss$essential12RE, na.rm = TRUE)
+mean(DEC1lss$essential12RE)
+sd(DEC1lss$essential12RE)
 t.test(DEC1lss$essential12RE, mu= 3.5, alternative = "two.sided")
 cohensD(DEC1lss$essential12RE, mu=3.5)
 ```
 #essential 13 mean, SD, t-test = SIGNIFICANT
 ```{r}
-mean(DEC1lss$essential13, na.rm = TRUE)
-sd(DEC1lss$essential13, na.rm = TRUE)
+mean(DEC1lss$essential13)
+sd(DEC1lss$essential13)
 t.test(DEC1lss$essential13, mu= 3.5, alternative = "two.sided")
 cohensD(DEC1lss$essential13, mu=3.5)
 ```
 #essential 14 mean, SD, t-test = SIGNIFICANT
 ```{r}
-mean(DEC1lss$essential14, na.rm = TRUE)
-sd(DEC1lss$essential14, na.rm = TRUE)
+mean(DEC1lss$essential14)
+sd(DEC1lss$essential14)
 t.test(DEC1lss$essential14, mu= 3.5, alternative = "two.sided")
 cohensD(DEC1lss$essential14, mu=3.5)
 ```
 #essential 15 mean, SD, t-test = SIGNIFICANT
 ```{r}
-mean(DEC1lss$essential15, na.rm = TRUE)
-sd(DEC1lss$essential15, na.rm = TRUE)
+mean(DEC1lss$essential15)
+sd(DEC1lss$essential15)
 t.test(DEC1lss$essential15, mu= 3.5, alternative = "two.sided")
 cohensD(DEC1lss$essential15, mu=3.5)
 ```
@@ -317,7 +327,17 @@ head(kMeansDataScaled)
 
 #plot number of clusters vs. total within sum of squares
 ```{r}
-fviz_nbclust(kMeansDataScaled, kmeans, method = "wss")
+elbowGraph<- fviz_nbclust(kMeansDataScaled, kmeans, method = "wss")
+elbowGraph
+```
+#save elbowGraph 
+```{r}
+ggsave("elbowGraph .png",            
+  width = 8, 
+  height = 6, 
+  units = "in",              
+  dpi = 300                  
+)
 ```
 
 #calculate gap statistic based on number of clusters
@@ -349,7 +369,17 @@ km
 
 #plot results of final k-means model
 ```{r}
-fviz_cluster(km, data = kMeansDataScaled)
+clusterPlot<- fviz_cluster(km, data = kMeansDataScaled)
+clusterPlot
+```
+#save cluster plot
+```{r}
+ggsave("clusterPlot.png",            
+  width = 8, 
+  height = 6, 
+  units = "in",              
+  dpi = 300                  
+)
 ```
 
 #find mean of each cluster
@@ -441,4 +471,26 @@ summary(aov14)
 aov15<- aov(essential15~cluster, data = final_data)
 summary(aov15)
 ```
-
+#summarise clusters 
+```{r}
+clusterNumber<-final_data$cluster==1
+summary(clusterNumber)
+51/98
+47/98
+```
+#experimental graph
+```{r}
+clusterPlot2<- fviz_cluster(km, data = kMeansDataScaled) +
+  scale_colour_manual(values = c("#CB04A5", "#2D1115")) +
+  scale_fill_manual(values = c("#CB04A5", "#2D1115"))+ theme_classic()
+clusterPlot2
+```
+#save experimental plot
+```{r}
+ggsave("clusterPlot2.png",            
+  width = 8, 
+  height = 6, 
+  units = "in",              
+  dpi = 300                  
+)
+```
