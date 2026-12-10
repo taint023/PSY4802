@@ -1,0 +1,172 @@
+---
+title: "PSY 4802- Posttest Fall 2026 - Quiz 5)
+author: "YOUR NAME HERE"
+date: "2026-09-15"
+output: html_document
+---
+
+# PSY 4802 Pretest
+
+The goal of this assignment is to help me understand our collective R programming knowledge. It is graded on attempt, not accuracy. Because of this, please answer honestly and skip any questions you are unsure of how to answer. If you have an idea of how to solve the problem, please write your thought process. I'll use everyone's answers to determine pacing of the course. 
+
+## Questions 
+
+1. Evaluate the following expressions: 
+
+a) 4 minus 3 times 2
+
+```{r}
+4-3*2
+```
+
+b) the square root of 125 divided by five squared 
+
+```{r}
+sqrt(125)/5^2
+```
+
+c) find the sum of 7 and 6 and multiply by 13
+
+```{r}
+(7+6)*13
+```
+
+2) create variables that contain the following information: 
+
+a) a variable containing your favorite number
+
+```{r}
+favNum<-1312
+```
+
+b) a list containing your top three favorite foods
+
+```{r}
+favFood<-c("steak", "Sushi", "carbs")
+```
+
+c) a vector with the numbers between 17 and 350
+
+```{r}
+numVec<-c(17:350)
+```
+
+d) a vector with odd numbers between 67 and 137
+
+```{r}
+oddNumVec<- C(seq(67,137, 2))
+```
+
+e) a list with the words "I can do this" and "I can't do this" alternating six times
+
+```{r}
+wordList<-rep(c("I can do this", "I can't do this"), 6)
+```
+
+3) Evaluate the following logical statements
+
+a) 3 times 4 is not equal to 6 plus 7
+
+```{r}
+3*4!=6+7
+```
+
+b) 4 squared is greater than 3 and 5 is less than 9 
+
+```{r}
+4^2>3&5<9
+```
+
+c) 12 divided by 2 is less than 5 or 4 is greater than 3
+
+```{r}
+12/2<5|4>3
+```
+
+4) import the world happiness survey 2025 data (see assignment in R)
+
+```{r}
+library(readr)
+worldHappiness <- read_csv("worldhappinessreport2025.csv")
+```
+5) print the column names in the dataset
+
+```{r}
+colnames(worldHappiness)
+```
+
+6) summarize the generosity column
+
+```{r}
+summary(worldHappiness$generosity)
+```
+
+7) find the average perceived corruption value
+
+```{r}
+mean(worldHappiness$perceptionsofCorruption, na.rm = TRUE)
+```
+
+8) Open the mtcars dataset
+
+```{r}
+data("mtcars")
+```
+
+9) describe the data in the mtcars dataset
+
+**"The data was extracted from the 1974 Motor Trend US magazine, and comprises fuel consumption and 10 aspects of automobile design and performance for 32 automobiles (1973–74 models)."** 
+#^this is the description in the help file. Not my words. 
+
+10) What kind of variable is present in the am column? How do you know?
+
+**This is a binary variable because there are two options**
+
+11) how many values are in the dataset? 
+
+**32 observations of 11 variables would generate 341 values.**
+
+12) create a scatterplot of mpg vs hp
+
+```{r}
+library(ggplot2)
+ggplot(mtcars, aes(mpg, hp))+geom_point()
+```
+
+13) Add a regression line to your graph in 12
+
+```{r}
+ggplot(mtcars, aes(mpg, hp))+geom_point()+geom_smooth(method = "lm")
+```
+
+14) create a bar graph of the gear column
+
+```{r}
+ggplot(mtcars, aes(gear))+geom_bar()
+```
+
+15) open the chickweight dataset
+
+```{r}
+data("ChickWeight")
+```
+
+16) What format is the chickweight dataset in? 
+
+**ChickWeight is in long format** 
+
+17) create a subset of data for Chick 4
+
+```{r}
+subset(ChickWeight, ChickWeight$Chick==4)
+```
+
+18) change the chickweight dataset from long to wide
+
+```{r}
+library(tidyverse)
+chickWeightWide<- ChickWeight  |> pivot_wider(id_cols= c("Chick", "Diet"), names_from = "Time", values_from= "weight")
+```
+
+
+
