@@ -1,6 +1,6 @@
 ---
 title: "PSY 4802- Posttest Fall 2026 - Quiz 5)
-author: "YOUR NAME HERE"
+author: "Ryan Taintor"
 date: "2026-09-15"
 output: html_document
 ---
